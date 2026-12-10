@@ -275,3 +275,11 @@ mu_add_test(
     LINK_LIBS
         MuClient
 )
+
+mu_add_test(
+    NAME test_illusion_temple_skin_parts
+    SOURCES
+        test_illusion_temple_skin_parts.cpp
+    LINK_LIBS
+        MuClient
+)

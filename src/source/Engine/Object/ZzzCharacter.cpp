@@ -211,6 +211,7 @@ namespace
 #include "GameLogic/Events/Event.h"
 #include "GameLogic/Social/PartyManager.h"
 #include "GameLogic/Events/w_CursedTemple.h"
+#include "GameLogic/Events/IllusionTempleTeamSkin.h"
 #include "GameLogic/Skills/SummonSystem.h"
 #include "GameLogic/Skills/SkillManager.h"
 #include "Character/CharacterManager.h"
@@ -7057,21 +7058,14 @@ unsigned short LinkedPartAction(const CHARACTER* c, const PART_t* f)
     return f->CurrentAction;
 }
 
-// Parts no draw shows: Cursed Temple players' wings and capes, summoner books, and anything on a cloaked character.
+// Parts no draw shows: Cursed Temple players' wings and capes (their weapons and shields stay), summoner books, and
+// anything on a cloaked character.
 bool HidesLinkedPart(const CHARACTER* c, int Type)
 {
     const OBJECT* o = &c->Object;
-    if (o->SubType == MODEL_CURSEDTEMPLE_ALLIED_PLAYER || o->SubType == MODEL_CURSEDTEMPLE_ILLUSION_PLAYER)
-    {
-        if (Type >= MODEL_WING && Type <= MODEL_WINGS_OF_DARKNESS)
-            return true;                                                         // 1st and 2nd Wings
-        else if (Type >= MODEL_WING_OF_STORM && Type <= MODEL_WING_OF_DIMENSION) // 3rd Wings
-            return true;
-        else if (MODEL_SMALL_CAPE_OF_LORD >= Type && Type <= MODEL_LITTLE_WARRIORS_CLOAK)
-            return true; // Small Wings and Capes
-        else if (Type >= MODEL_CAPE_OF_FIGHTER && Type <= MODEL_CAPE_OF_OVERRULE)
-            return true; // Capes
-    }
+    if (GameLogic::Events::IsIllusionTempleTeamSkin(o->SubType) &&
+        GameLogic::Events::IsHiddenOnIllusionTempleTeamSkin(Type))
+        return true;
     if (GameLogic::Items::IsSummonerBookModel(Type))
         return true;
     return g_isCharacterBuff(o, eBuff_Cloaking);
@@ -9090,6 +9084,12 @@ Cloak CloakOf(const CHARACTER* c, const OBJECT* o)
             cloak.shown = true;
             Vector(0.f, 0.2f, 1.f, cloak.light);
         }
+    }
+
+    // The team skins leave the capes out, so they get no cape cloth: its shadow would stay where it was made.
+    if (GameLogic::Events::IsIllusionTempleTeamSkin(o->SubType))
+    {
+        cloak.shown = false;
     }
     return cloak;
 }
