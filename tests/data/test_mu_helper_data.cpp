@@ -7,6 +7,8 @@
 #include <cstddef>
 #include <cstring>
 #include <iterator>
+#include <set>
+#include <string>
 
 TEST_CASE("Helper data keeps the bytes the client does not use [data][helper]")
 {
@@ -55,4 +57,19 @@ TEST_CASE("Helper data keeps the minimum socket count in byte 30 [data][helper]"
     MUHelper::ConfigDataSerDe::Serialize(config, saved);
 
     CHECK(reinterpret_cast<const BYTE*>(&saved)[MinimumSocketsByte] == MinimumSockets);
+}
+
+// An extra item slot is 15 bytes. A longer name used to be dropped on save; it keeps its first 15 characters now,
+// which the pickup's part-of-the-name match still finds.
+TEST_CASE("Helper data keeps an extra item name that fills or overflows its slot [data][helper]")
+{
+    MUHelper::ConfigData config;
+    config.aExtraItems = {L"Box of Kundun+5", L"Green Ribbon Box", L"Jewel"};
+
+    PRECEIVE_MUHELPER_DATA saved{};
+    MUHelper::ConfigDataSerDe::Serialize(config, saved);
+    MUHelper::ConfigData loaded;
+    MUHelper::ConfigDataSerDe::Deserialize(saved, loaded);
+
+    CHECK(loaded.aExtraItems == std::set<std::wstring>{L"Box of Kundun+5", L"Green Ribbon Bo", L"Jewel"});
 }
