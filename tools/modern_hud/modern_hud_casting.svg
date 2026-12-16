@@ -49,10 +49,10 @@
  </defs>
  <use xlink:href="#iron" transform="translate(0 1.45)" fill="#080809" fill-opacity=".85" stroke="#080809" stroke-width="2"/>
  <use xlink:href="#iron" fill="url(#steel)" stroke="url(#edge)" stroke-width="1.5" stroke-linejoin="round"/>
- <path d="M138 39h364l6.5 6v26.3l-5.5 5.3H137l-5.5-5.3V45z" fill="#191817" stroke="#44392e" stroke-width=".9"/>
- <path d="M145 42h350l5 4.8v24.2l-4.9 3.2H145l-4.8-3.2V46.8z" fill="url(#well)" stroke="#0a0a0a" stroke-width="1.1"/>
- <path d="M146 41.5h147m8.5 0h193m-350 34.8h149m10 0h191" stroke="#685b4a" stroke-opacity=".66" stroke-width=".6"/>
- <path d="M293 42c.9-1.8 2.5-2.7 4.3-3.4 1.7.7 3.2 1.6 4.3 3.4-1.2 1.3-2.5 1.7-4.3 2.5-1.7-.7-3.1-1.4-4.3-2.5z"
+ <path d="M108 39h424l6.5 6v26.3l-5.5 5.3H107l-5.5-5.3V45z" fill="#191817" stroke="#44392e" stroke-width=".9"/>
+ <path d="M115 42h410l5 4.8v24.2l-4.9 3.2H115l-4.8-3.2V46.8z" fill="url(#well)" stroke="#0a0a0a" stroke-width="1.1"/>
+ <path d="M116 41.5h122m8.5 0h278m-410 34.8h124m10 0h276" stroke="#685b4a" stroke-opacity=".66" stroke-width=".6"/>
+ <path d="M238 42c.9-1.8 2.5-2.7 4.3-3.4 1.7.7 3.2 1.6 4.3 3.4-1.2 1.3-2.5 1.7-4.3 2.5-1.7-.7-3.1-1.4-4.3-2.5z"
        fill="#211e1b" stroke="#756654" stroke-opacity=".75" stroke-width=".51"/>
  <use xlink:href="#shoulder"/>
  <use xlink:href="#shoulder" transform="translate(640 0) scale(-1 1)"/>

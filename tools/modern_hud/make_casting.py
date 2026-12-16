@@ -94,11 +94,11 @@ def liquid_grain():
 
 
 def rim(canvas, material, crop, cx, cy):
-    size = 114
+    size = 118
     tile = material.crop(crop).resize((size, size), EDGE)
     mask = Image.new("L", tile.size)
     mask.putdata([
-        round(255 * min(1., max(0., (radius - 48.8) / 2.2), max(0., (56.95 - radius) / 1.55)))
+        round(255 * min(1., max(0., (radius - 48.7) / 2.6), max(0., (58.5 - radius) / 1.6)))
         for y in range(size)
         for x in range(size)
         for radius in (math.hypot(x + .5 - size / 2, y + .5 - size / 2),)
@@ -116,8 +116,8 @@ with tempfile.TemporaryDirectory() as work:
     assert material.size == (2149, 732)
 
     # Clean empty structural sections; no old/generator cell repeated accidentally.
-    rect(iron, material, (790, 257, 1491, 287), (139, 38, 365, 6), 2)
-    rect(iron, material, (789, 407, 1490, 432), (139, 74, 365, 5), 2)
+    rect(iron, material, (790, 257, 1491, 287), (109, 38, 425, 6), 2)
+    rect(iron, material, (789, 407, 1490, 432), (109, 74, 425, 5), 2)
     # Keep the copied-in cuts as separate layers: the themed document applies
     # each well exactly to one live cell, also on the compact layout.
     rim(iron, material, (88, 158, 396, 467), 60, 40)

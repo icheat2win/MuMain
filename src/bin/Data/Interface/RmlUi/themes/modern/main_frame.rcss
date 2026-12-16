@@ -29,8 +29,8 @@
 #gauges_left  { margin-left: -312dp; bottom: 11dp; width: 124dp; height: 76dp; }
 #gauges_right { margin-left: 190dp;  bottom: 11dp; width: 122dp; height: 76dp; }
 #exp          { margin-left: -320dp; bottom: 4dp;  width: 640dp; height: 6dp; }
-#item_slots   { margin-left: -174dp; bottom: 11dp; width: 146dp; height: 38dp; }
-#skill_slots  { margin-left: -20dp;  bottom: 10dp; width: 194dp; height: 41dp; }
+#item_slots   { margin-left: -208dp; bottom: 11dp; width: 128dp; height: 38dp; }
+#skill_slots  { margin-left: -73dp; bottom: 10dp; width: 194dp; height: 41dp; }
 /* Near the right orb, the original 52dp row intersected the top of the bezel.
    Keep the same horizontal anchor and cell targets, but clear all of the casting. */
 #skill_list   { margin-left: 143dp;  bottom: 91dp; width: 32dp;  height: 38dp; }
@@ -73,20 +73,55 @@
 }
 #bar_hp { left: 18dp; background-color: #1b1014; }
 #bar_mp { right: 18dp; background-color: #0e1524; }
+/* Right-side live secondary meters have a single framed pocket. The meters
+   sit between the current skill (ends x=441) and mana (starts x=546). */
+#secondary_gauge_well {
+	position: absolute;
+	left: -59dp;
+	top: 28dp;
+	width: 90dp;
+	height: 40dp;
+	background-color: #191714;
+	decorator: image(modern_hud_channel.tga fill);
+	pointer-events: none;
+}
 #bar_sd, #bar_ag {
-	left: -16dp;
-	width: 51dp;
+	left: -54dp;
+	width: 80dp;
 	height: 11dp;
 	box-sizing: border-box;
 	border: 0dp token(border-inner);
 	border-radius: 2dp;
-	background-color: token(surface-recessed);
-	decorator: image(modern_hud_channel.tga fill);
+	background-color: #181614;
 }
-/* x=494..545 in the strip: just after the separate current skill (ends x=494)
-   and just before the mana globe (starts x=546). Keep the previous 51×11 hit area. */
 #bar_ag { top: 35dp; }
 #bar_sd { top: 49dp; }
+.secondary-label {
+	position: absolute;
+	left: 3dp;
+	top: 0;
+	line-height: 11dp;
+	font-size: 7dp;
+	color: #e9dac4;
+	pointer-events: none;
+}
+.secondary-track {
+	position: absolute;
+	left: 17dp;
+	width: 33dp;
+	top: 3dp;
+	bottom: 3dp;
+	background-color: #080808;
+	overflow: hidden;
+	pointer-events: none;
+}
+#bar_sd .value-current, #bar_ag .value-current {
+	display: block;
+	left: 52dp;
+	width: 25dp;
+	font-size: 8dp;
+	text-align: right;
+}
 
 #bar_hp .gauge-fill-horizontal, #bar_mp .gauge-fill-horizontal,
 #bar_hp .gauge-num, #bar_mp .gauge-num,
@@ -99,7 +134,6 @@
 	width: 100%;
 	pointer-events: none;
 }
-#bar_sd .value-current, #bar_ag .value-current { display: block; font-size: 8dp; }
 .orb-glass {
 	position: absolute;
 	left: 0;
@@ -156,6 +190,7 @@
 	#bar_hp, #gauges_left .resource-summary { left: 22dp; }
 	#bar_mp, #gauges_right .resource-summary { right: 22dp; }
 	.orb-glass { border-radius: 29dp; }
+	#secondary_gauge_well { top: 23dp; }
 	#bar_ag { top: 30dp; }
 	#bar_sd { top: 44dp; }
 	.resource-summary { top: 36dp; width: 60dp; }
@@ -185,8 +220,8 @@
 	background-color: #082a87;
 	decorator: linear-gradient(to bottom, #54a9fc 0%, #176aeb 1.5%, #0c45c4 5%, #082c96 24%, #061f6e 60%, #051752 100%);
 }
-.gauge-fill-ag { background-color: token(resource-ag); decorator: linear-gradient(to bottom, #93729a, #623b70 45%, #2e1736); }
-.gauge-fill-sd { background-color: token(resource-sd); decorator: linear-gradient(to bottom, #c8a572, #997443 45%, #594222); }
+.gauge-fill-ag { background-color: #507c35; decorator: linear-gradient(to bottom, #95ae6d, #527639 50%, #304923); }
+.gauge-fill-sd { background-color: #2d5980; decorator: linear-gradient(to bottom, #8cb4d3, #426d93 53%, #244058); }
 
 .gauge-num {
 	position: absolute;
@@ -229,12 +264,15 @@
 }
 #exp_digit {
 	position: absolute;
-	right: 135dp;
-	top: 50%;
-	transform: translateY(-50%);
-	color: #ffffff;
-	font-weight: bold;
-	font-effect: outline(1px #000000);
+	left: 50%;
+	margin-left: -24dp;
+	width: 48dp;
+	top: -2dp;
+	line-height: 10dp;
+	text-align: center;
+	background-color: #141210;
+	color: #e7dac7;
+	font-effect: outline(1px #080708);
 	font-family: "token(font-body)";
 	font-size: 7dp;
 	pointer-events: none;
@@ -265,34 +303,38 @@
    original's 20x20 at the spot it always had inside it -- drawn at whatever size it is shown, so
    this theme can move or resize it here alone. */
 #item_slot_0 { position: absolute; left: 0dp;   top: 0dp; width: 32dp; height: 38dp; }
-#item_slot_1 { position: absolute; left: 38dp;  top: 0dp; width: 32dp; height: 38dp; }
-#item_slot_2 { position: absolute; left: 76dp;  top: 0dp; width: 32dp; height: 38dp; }
-#item_slot_3 { position: absolute; left: 114dp; top: 0dp; width: 32dp; height: 38dp; }
-.item-icon { position: absolute; left: 4dp; top: 12dp; width: 20dp; height: 20dp; pointer-events: none; }
+#item_slot_1 { position: absolute; left: 32dp;  top: 0dp; width: 32dp; height: 38dp; }
+#item_slot_2 { position: absolute; left: 64dp;  top: 0dp; width: 32dp; height: 38dp; }
+#item_slot_3 { position: absolute; left: 96dp;  top: 0dp; width: 32dp; height: 38dp; }
+.item-icon { position: absolute; left: 4dp; top: 1dp; width: 24dp; height: 24dp; pointer-events: none; }
 
-/* Upper-left corner of the slot box. */
+/* The potion keycaps are separate inserts, not part of the 3D item render. */
 .slot-hotkey-label {
 	position: absolute;
-	left: 2dp;
-	top: 2dp;
-	color: #ffffff;
-	font-weight: bold;
+	left: 8dp;
+	bottom: 1dp;
+	width: 16dp;
+	height: 12dp;
+	line-height: 12dp;
+	color: #ead9bc;
 	font-family: "token(font-body)";
-	font-effect: outline(1px #000000);
+	text-align: center;
+	background-color: #24201c;
+	border: 1dp #5f513f;
+	box-sizing: border-box;
+	font-effect: outline(1px #0e0c0a);
 	font-size: 9dp;
-	line-height: 10dp;
 	white-space: nowrap;
 	z-index: 1;
 	pointer-events: none;
 }
 
-/* Stack count for a bound potion -- bottom-right corner. Empty string (0 or unbound) renders
-   nothing. */
+/* The actual stack count stays on the 3D well, out of the keycap row. */
 .item-stack-label {
 	position: absolute;
 	right: 2dp;
-	bottom: 2dp;
-	color: #ffffff;
+	bottom: 15dp;
+	color: #f1e4d2;
 	font-weight: bold;
 	font-family: "token(font-body)";
 	font-effect: outline(1px #000000);
