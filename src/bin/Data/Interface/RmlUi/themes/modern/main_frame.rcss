@@ -71,8 +71,8 @@
 	overflow: hidden;
 	clip: always;
 }
-#bar_hp { left: 18dp; }
-#bar_mp { right: 18dp; }
+#bar_hp { left: 18dp; background-color: #1b1014; }
+#bar_mp { right: 18dp; background-color: #0e1524; }
 #bar_sd, #bar_ag {
 	left: -16dp;
 	width: 51dp;
@@ -160,13 +160,13 @@
 /* background-color is the reliable base color; a live-resized gradient decorator alone has
    rendered solid white once, so it's layered on top as an enhancement, not relied on alone. */
 .gauge-fill-hp {
-	background-color: #8e1518;
-	decorator: linear-gradient(to bottom, #f46646 0%, #ae2927 7%, #80141d 38%, #4a1018 100%);
+	background-color: #720e09;
+	decorator: linear-gradient(to bottom, #d33b26 0%, #ac2317 1.5%, #9a1a0c 5%, #780d08 24%, #590906 60%, #3b0403 100%);
 }
 .gauge-fill-hp.poisoned { background-color: #4caf50; decorator: radial-gradient(ellipse at 32% 18%, #a0eab0, #4caf50 54%, #164624); }
 .gauge-fill-mp {
-	background-color: #204383;
-	decorator: linear-gradient(to bottom, #73b3ec 0%, #3b76d1 7%, #234a99 42%, #14234e 100%);
+	background-color: #082a87;
+	decorator: linear-gradient(to bottom, #54a9fc 0%, #176aeb 1.5%, #0c45c4 5%, #082c96 24%, #061f6e 60%, #051752 100%);
 }
 .gauge-fill-ag { background-color: token(resource-ag); decorator: linear-gradient(to bottom, #93729a, #623b70 45%, #2e1736); }
 .gauge-fill-sd { background-color: token(resource-sd); decorator: linear-gradient(to bottom, #c8a572, #997443 45%, #594222); }
