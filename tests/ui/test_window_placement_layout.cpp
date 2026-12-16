@@ -119,10 +119,9 @@ TEST_CASE("Workspace shell reserves regions and collapses hidden slots [ui][wind
     Rml::SetRenderInterface(nullptr);
 }
 
-// The header holds the MU Helper bar (left) and the top bar (right). Modern caps its docks at the
-// content area, so the service draws them smaller instead of over the top bar; legacy keeps the
-// original's docks, which reach above it.
-TEST_CASE("The header's corners and the docks the content area caps [ui][window-placement]")
+// A compact Modern workspace gives the rail its own lane, without covering the helper.
+// Legacy keeps the original corners and docks, which reach above the header.
+TEST_CASE("Compact workspace header and dock placement by theme [ui][window-placement]")
 {
     NullRenderer renderer;
     Rml::SetRenderInterface(&renderer);
@@ -146,8 +145,9 @@ TEST_CASE("The header's corners and the docks the content area caps [ui][window-
             slot->SetProperty(Rml::PropertyId::Width, Rml::Property(width * Scale, Rml::Unit::PX));
             slot->SetProperty(Rml::PropertyId::Height, Rml::Property(height * Scale, Rml::Unit::PX));
         };
-        openSized("mu_helper_bar", 207.f, 25.f);
-        openSized("top_bar", 256.f, 24.f);
+        const bool modern = std::string(theme) == "modern";
+        openSized("mu_helper_bar", 207.f, modern ? 19.f : 25.f);
+        openSized("top_bar", modern ? 360.f : 256.f, modern ? 25.f : 24.f);
         openSized("main_hud", 640.f, 51.f);
         Rml::ElementList docks;
         document->QuerySelectorAll(docks, ".dock-right");
@@ -157,12 +157,13 @@ TEST_CASE("The header's corners and the docks the content area caps [ui][window-
 
         CHECK(Slot(document, "mu_helper_bar")->GetAbsoluteOffset().x == doctest::Approx(0.f));
         CHECK(Slot(document, "mu_helper_bar")->GetAbsoluteOffset().y == doctest::Approx(0.f));
-        CHECK(Slot(document, "top_bar")->GetAbsoluteOffset().x == doctest::Approx(1024.f - 256.f * Scale));
-        CHECK(Slot(document, "top_bar")->GetAbsoluteOffset().y == doctest::Approx(0.f));
-        const float content = 768.f - 25.f * Scale - 51.f * Scale;
+        const auto topBar = Slot(document, "top_bar")->GetAbsoluteOffset();
+        CHECK(topBar.x == doctest::Approx(modern ? (1024.f - 360.f * Scale) / 2.f : 1024.f - 256.f * Scale));
+        CHECK(topBar.y == doctest::Approx(modern ? 23.f * Scale : 0.f));
+        const float content = 768.f - (modern ? 48.f : 25.f) * Scale - 51.f * Scale;
         CHECK(document->GetElementById("safe_area")->GetBox().GetSize().y == doctest::Approx(content));
         const float dock = docks[0]->GetBox().GetSize().y;
-        CHECK(dock == doctest::Approx(std::string(theme) == "modern" ? content : 432.f * Scale));
+        CHECK(dock == doctest::Approx(modern ? content : 432.f * Scale));
 
         // The chat stands on the HUD: the input box on the content area's bottom, the log on the
         // input, overlapping it by one unit as the original drew them.
@@ -186,6 +187,52 @@ TEST_CASE("The header's corners and the docks the content area caps [ui][window-
         context->Update();
     }
     Rml::RemoveContext("workspace-header");
+    Rml::Shutdown();
+    Rml::SetRenderInterface(nullptr);
+}
+
+// The window-placement service reads the slot's native offsets and applies them to the rail.
+TEST_CASE("Modern workspace centres the wide rail and respects explicit placement [ui][window-placement]")
+{
+    NullRenderer renderer;
+    Rml::SetRenderInterface(&renderer);
+    REQUIRE(Rml::Initialise());
+    auto* context = Rml::CreateContext("workspace-modern-rail", {1920, 1080});
+    REQUIRE(context != nullptr);
+    constexpr float Dp = 2.25f;
+    constexpr float HudScale = 2.f;
+    context->SetDensityIndependentPixelRatio(Dp);
+    context->GetRootElement()->SetProperty("--hud-scale", std::to_string(HudScale));
+    auto* document = context->LoadDocumentFromMemory(WorkspaceFor("modern"));
+    REQUIRE(document != nullptr);
+    auto* helper = Slot(document, "mu_helper_bar");
+    auto* rail = Slot(document, "top_bar");
+    REQUIRE(helper != nullptr);
+    REQUIRE(rail != nullptr);
+    helper->SetClass("open", true);
+    helper->SetProperty("width", "414px");
+    helper->SetProperty("height", "38px");
+    rail->SetClass("open", true);
+    rail->SetProperty("width", "720px");
+    rail->SetProperty("height", "50px");
+    document->UpdateDocument();
+    CHECK(rail->GetAbsoluteOffset().x == doctest::Approx(600.f));
+    CHECK(rail->GetAbsoluteOffset().y == doctest::Approx(3.f * Dp));
+    CHECK(document->GetElementById("safe_area")->GetAbsoluteOffset().y == doctest::Approx(50.f + 3.f * Dp));
+
+    helper->SetClass("open", false);
+    document->UpdateDocument();
+    CHECK(rail->GetAbsoluteOffset().x == doctest::Approx(600.f));
+
+    // A mod's explicit slot placement is not clamped back to the stock centre by the rail.
+    rail->SetProperty("margin-left", "auto");
+    rail->SetProperty("margin-right", "0px");
+    rail->SetProperty("margin-top", "35px");
+    document->UpdateDocument();
+    CHECK(rail->GetAbsoluteOffset().x == doctest::Approx(1200.f));
+    CHECK(rail->GetAbsoluteOffset().y == doctest::Approx(35.f));
+
+    Rml::RemoveContext("workspace-modern-rail");
     Rml::Shutdown();
     Rml::SetRenderInterface(nullptr);
 }

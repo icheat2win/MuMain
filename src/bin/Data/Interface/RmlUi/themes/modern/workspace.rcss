@@ -14,7 +14,15 @@ body {
 .region.shell-region { position: relative; display: flex; flex: 0 0 auto; }
 /* Steady while the MU Helper bar hides for a fourth column of windows, so the docks keep their scale. */
 #shell_header { align-items: flex-start; min-height: 25dp; }
-#shell_header .slot[data-window="top_bar"] { margin-left: auto; }
+/* The workspace sets the top bar's real document offset from this slot. Keep
+   the helper at the left without shifting the rail off the viewport centre;
+   the header still reserves both rows when the helper needs its own lane.
+   A theme that moves either slot to another region keeps its own placement. */
+#shell_header > .slot[data-window="mu_helper_bar"] { position: absolute; left: 0; top: 0; }
+#shell_header > .slot[data-window="top_bar"] { margin: 3dp auto 0; }
+@media (max-width: 784dp) {
+	#shell_header > .slot[data-window="top_bar"] { margin-top: 23dp; }
+}
 #shell_footer { justify-content: center; }
 #shell_left, #shell_right { flex-direction: column; }
 .shell-region[data-participation="overlay"] { position: absolute; }
