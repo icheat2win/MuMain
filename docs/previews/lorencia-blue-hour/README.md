@@ -68,3 +68,20 @@ From the repository root, regenerate with stock Python (no input art):
 python3 docs/previews/lorencia-blue-hour/make_blue_hour_lut.py \
   docs/previews/lorencia-blue-hour/grading-preview/World1.png
 ```
+
+### Weathered wall v2
+
+The `lorencia-ashlar-v2` folder is an alternative pack, not a second file to
+combine with v1. It replaces the same single `Object1/c_wall04.OZJ` at 128×128.
+The v2 tile keeps the staggered four-course layout while varying joints, softening
+mortar contrast and adding broader mineral colour and finer diffuse texture.
+It uses no extracted artwork. Inspect the same fountain trim and stone walls
+with the same lighting, camera and LUT setting; switch between v1 and v2 under
+Texture Pack and restart between captures. Neither variant edits the water,
+terrain, roof textures or geometry.
+
+Regenerate from this folder with Pillow installed:
+
+```sh
+python3 make_ashlar_v2.py lorencia-ashlar-v2/Object1/c_wall04.OZJ
+```
