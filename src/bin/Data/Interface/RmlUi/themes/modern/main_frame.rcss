@@ -31,7 +31,9 @@
 #exp          { margin-left: -320dp; bottom: 4dp;  width: 640dp; height: 6dp; }
 #item_slots   { margin-left: -174dp; bottom: 11dp; width: 146dp; height: 38dp; }
 #skill_slots  { margin-left: -20dp;  bottom: 10dp; width: 194dp; height: 41dp; }
-#skill_list   { margin-left: 143dp;  bottom: 52dp; width: 32dp;  height: 38dp; }
+/* Near the right orb, the original 52dp row intersected the top of the bezel.
+   Keep the same horizontal anchor and cell targets, but clear all of the casting. */
+#skill_list   { margin-left: 143dp;  bottom: 91dp; width: 32dp;  height: 38dp; }
 /* The strip and EXP take the pointer so clicks on the HUD don't reach the world. */
 #hud_strip { pointer-events: auto; }
 
@@ -79,7 +81,7 @@
 	border: 0dp token(border-inner);
 	border-radius: 2dp;
 	background-color: token(surface-recessed);
-	box-shadow: inset 0 0 0 1dp token(border-outer), 0 1dp 0 token(border-rail);
+	decorator: image(modern_hud_channel.tga fill);
 }
 #bar_sd { right: 3dp; }
 #bar_ag { left: 3dp; }
@@ -103,9 +105,7 @@
 	width: 100%;
 	height: 100%;
 	border-radius: 33dp;
-	decorator: radial-gradient(ellipse at 34% 18%, rgba(244, 228, 223, 108) 0%, rgba(218, 210, 206, 35) 22%,
-		rgba(92, 102, 122, 18) 49%, rgba(2, 4, 8, 118) 83%, rgba(0, 0, 0, 164) 100%);
-	box-shadow: inset 1dp 2dp 4dp rgba(110, 108, 108, 40);
+	decorator: image(modern_hud_glass.tga fill);
 	pointer-events: none;
 }
 
@@ -130,6 +130,7 @@
 #gauges_right .resource-summary { right: 1dp; }
 @media (max-height: 420dp) {
 	#hud_layout { height: 79dp; }
+	#skill_list { bottom: 82dp; }
 	#gauge_frame { top: -28dp; height: 79dp; }
 	#gauges_left, #gauges_right { height: 67dp; }
 	#bar_hp, #bar_mp { top: 4dp; width: 60dp; height: 60dp; border-radius: 30dp; }
@@ -189,26 +190,26 @@
 #exp { pointer-events: auto; }
 #exp_track {
 	position: absolute;
-	left: 2dp;
-	right: 1dp;
+	left: 141dp;
+	right: 141dp;
 	top: 1dp;
 	bottom: 2dp;
 	border: 0dp token(border-frame);
 	border-radius: 2dp;
 	background-color: #141313;
-	box-shadow: inset 0 0 0 1dp token(border-outer);
+	decorator: image(modern_hud_channel.tga fill);
 }
 #exp_fill {
 	position: absolute;
 	left: 0;
 	top: 0;
 	height: 100%;
-	background-color: #9c7b56;
-	decorator: linear-gradient(to bottom, #c0a885 0%, #8b714e 55%, #60472d 100%);
+	background-color: #786087;
+	decorator: linear-gradient(to bottom, #a28db4 0%, #766389 55%, #554562 100%);
 }
 #exp_digit {
 	position: absolute;
-	right: 4dp;
+	right: 135dp;
 	top: 50%;
 	transform: translateY(-50%);
 	color: #ffffff;
@@ -227,10 +228,8 @@
 #current_skill_slot {
 	border: 0dp token(border-frame);
 	background-color: #101011;
-	decorator: linear-gradient(to bottom, #181717 0%, #0d0e0e 70%, #1c1a17 100%);
-	box-shadow: inset 0 0 0 1dp #312a23, inset 0 -1dp 0 #60503e;
+	decorator: image(modern_hud_well.tga fill);
 }
-#current_skill_slot { box-shadow: inset 0 0 0 1dp #473a2d, inset 0 -1dp 0 #786347; }
 
 /* Real hover/click targets -- opt back into pointer-events (inherited `none` from body,
    base.rcss's pointer-events trap). */

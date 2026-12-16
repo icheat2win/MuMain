@@ -1,23 +1,40 @@
 #!/usr/bin/env python3
-"""Bake original Modern HUD art to the bottom-up BGRA OZT format."""
+"""Bake original vectors and the selected generated iron material to client OZT textures.
 
+The material plate has no live content. Its six mock cells are never used as a strip:
+one blank well is stamped into each independently measured real target.
+"""
+
+import math
 import pathlib
 import random
 import struct
 import subprocess
 import tempfile
 
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 HERE = pathlib.Path(__file__).resolve().parent
-DESTINATION = HERE.parents[1] / "src/bin/Data/Interface/RmlUi/themes/modern/modern_hud_casting.OZT"
+DESTINATION = HERE.parents[1] / "src/bin/Data/Interface/RmlUi/themes/modern"
+SCALE = 1.5
+EDGE = Image.Resampling.LANCZOS
 
-with tempfile.TemporaryDirectory() as work:
-    png = pathlib.Path(work) / "casting.png"
-    subprocess.run(["inkscape", str(HERE / "modern_hud_casting.svg"), f"--export-filename={png}", "--export-width=960"], check=True)
+
+def bake_svg(scratch, stem, width):
+    png = scratch / f"{stem}.png"
+    subprocess.run(["inkscape", str(HERE / f"{stem}.svg"), f"--export-filename={png}", f"--export-width={width}"], check=True)
     with Image.open(png) as bitmap:
-        rgba = bitmap.convert("RGBA")
-    assert rgba.size == (960, 132)  # Below the unmarked OZT loader's 1024-pixel limit.
+        return bitmap.convert("RGBA")
+
+
+def bake_ozt(rgba, stem):
+    assert 0 < rgba.width <= 1024 and 0 < rgba.height <= 1024
+    header = struct.pack("<BBBHHBHHHHBB", 0, 0, 2, 0, 0, 0, 0, 0, rgba.width, rgba.height, 32, 8)
+    pixels = rgba.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes("raw", "BGRA")
+    (DESTINATION / f"{stem}.OZT").write_bytes(b"\0\0\2\0" + header + pixels)
+
+
+def hammered_ground(rgba):
     rng = random.Random(57491)
     grain = Image.new("L", (240, 33))
     grain.putdata([rng.randrange(256) for _ in range(240 * 33)])
@@ -25,13 +42,54 @@ with tempfile.TemporaryDirectory() as work:
     pixels = []
     for (r, g, b, a), n in zip(rgba.getdata(), coarse.getdata()):
         if a:
-            # Fine pitting is lighter at the worn bevel, quieter in recessed wells.
             strength = min(1., (r + g + b) / 180.)
-            delta = round(strength * ((n - 128) / 21 + rng.gauss(0, 3.3)))
+            delta = round(strength * ((n - 128) / 18 + rng.gauss(0, 3.3)))
             pixels.append((max(0, min(255, r + delta)), max(0, min(255, g + delta)), max(0, min(255, b + delta)), a))
         else:
             pixels.append((0, 0, 0, 0))
     rgba.putdata(pixels)
-    header = struct.pack("<BBBHHBHHHHBB", 0, 0, 2, 0, 0, 0, 0, 0, rgba.width, rgba.height, 32, 8)
-    DESTINATION.parent.mkdir(parents=True, exist_ok=True)
-    DESTINATION.write_bytes(b"\0\0\2\0" + header + rgba.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes("raw", "BGRA"))
+
+
+def rect(canvas, material, source, target, radius=0):
+    x, y, w, h = (round(v * SCALE) for v in target)
+    tile = material.crop(source).resize((w, h), EDGE)
+    if radius:
+        mask = Image.new("L", (w * 2, h * 2))
+        ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), radius=round(radius * SCALE * 2), fill=255)
+        tile.putalpha(ImageChops.multiply(tile.getchannel("A"), mask.resize((w, h), EDGE)))
+    canvas.alpha_composite(tile, (x, y))
+
+
+def rim(canvas, material, crop, cx, cy):
+    size = 114
+    tile = material.crop(crop).resize((size, size), EDGE)
+    mask = Image.new("L", tile.size)
+    mask.putdata([
+        round(255 * min(1., max(0., (radius - 48.8) / 2.2), max(0., (56.95 - radius) / 1.55)))
+        for y in range(size)
+        for x in range(size)
+        for radius in (math.hypot(x + .5 - size / 2, y + .5 - size / 2),)
+    ])
+    tile.putalpha(ImageChops.multiply(tile.getchannel("A"), mask))
+    canvas.alpha_composite(tile, (round(cx * SCALE - size / 2), round(cy * SCALE - size / 2)))
+
+
+with tempfile.TemporaryDirectory() as work:
+    scratch = pathlib.Path(work)
+    iron = bake_svg(scratch, "modern_hud_casting", 960)
+    hammered_ground(iron)
+    with Image.open(HERE / "smedejern-material.png") as original:
+        material = original.convert("RGBA")
+    assert material.size == (2149, 732)
+
+    # Clean empty structural sections; no old/generator cell repeated accidentally.
+    rect(iron, material, (790, 257, 1491, 287), (139, 38, 365, 6), 2)
+    rect(iron, material, (789, 407, 1490, 432), (139, 74, 365, 5), 2)
+    # Keep the copied-in cuts as separate layers: the themed document applies
+    # each well exactly to one live cell, also on the compact layout.
+    rim(iron, material, (88, 158, 396, 467), 43, 40)
+    rim(iron, material, (1754, 159, 2061, 467), 597, 40)
+    bake_ozt(iron, "modern_hud_casting")
+    bake_ozt(bake_svg(scratch, "modern_hud_glass", 96), "modern_hud_glass")
+    bake_ozt(material.crop((827, 289, 939, 407)).resize((64, 76), EDGE), "modern_hud_well")
+    bake_ozt(material.crop((1510, 306, 1731, 352)).resize((108, 24), EDGE), "modern_hud_channel")

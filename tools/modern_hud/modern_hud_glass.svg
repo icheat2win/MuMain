@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Neutral lens: this alpha layer represents glass, never how much resource remains. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+ <defs>
+  <radialGradient id="depth" cx=".40" cy=".36" r=".65">
+   <stop stop-color="#b9c9df" stop-opacity=".03"/>
+   <stop offset=".61" stop-color="#9ca9bf" stop-opacity=".012"/>
+   <stop offset=".84" stop-color="#14191f" stop-opacity=".19"/>
+   <stop offset="1" stop-color="#07080e" stop-opacity=".52"/>
+  </radialGradient>
+  <linearGradient id="reflection" x1="0" x2=".76" y1="0" y2="1">
+   <stop stop-color="#fcfaf1" stop-opacity=".58"/>
+   <stop offset=".49" stop-color="#c5cee0" stop-opacity=".19"/>
+   <stop offset="1" stop-color="#8ba0bd" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="arc" x2="0" y2="1">
+   <stop stop-color="#fff5df" stop-opacity=".68"/>
+   <stop offset="1" stop-color="#9aabc5" stop-opacity=".08"/>
+  </linearGradient>
+ </defs>
+ <circle cx="32" cy="32" r="32" fill="url(#depth)"/>
+ <path d="M7.4 24.7c2.8-11.4 12.9-20 23.2-20.8 2.6-.3 4.2.4 5.7 2.6-1.6 2.2-4.9 4.4-8.6 5.9-3.1 1.2-5.8 3.9-8.8 6.5-2.7 2.3-7.5 5.2-11.5 5.8z" fill="url(#reflection)"/>
+ <path d="M11 18.5c2.5-4.6 6.1-7.8 10.1-9.2l3.6.1-1.7 2.5-3.7 2.4-2.8 2.5z" fill="#fff6e5" opacity=".26"/>
+ <path d="m22.7 8.6 4.5-1.2 2.9.9-2.2 1.8-3.3.8-1.6-.6z" fill="#eeecf2" opacity=".24"/>
+ <path d="M7.8 21.3c2.9-7.6 9.2-13.6 17-16" fill="none" stroke="url(#arc)" stroke-width=".58" stroke-linecap="round"/>
+ <path d="M51.6 52.3c-3.8 3.8-10.6 6.3-16.9 7" fill="none" stroke="#b3b0ae" stroke-width=".45" opacity=".22" stroke-linecap="round"/>
+</svg>

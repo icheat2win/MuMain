@@ -158,12 +158,13 @@ chrome. States change brightness, contrast, background or border — never shape
 ## Studies and limits
 
 - **HUD resources.** The Modern bottom bar draws a single original hammered-metal cover
-  (editable vector source in `tools/modern_hud/modern_hud_casting.svg`). The cover is purely
-  decorative; its OZT keeps hit zones, action icons and exact resource fractions in the existing
-  UI model. Each globe has one current/max readout. Neutral lens highlights do not indicate
-  filled resource, and poisoned health still changes the actual fill. SD, AG and EXP remain
-  separate meters. To bake the asset with Inkscape and Pillow, run
-  `python3 tools/modern_hud/make_casting.py`.
+  with editable vector geometry and the generated, empty reference material in
+  `tools/modern_hud/`. Its separate cast cover, well, lens and channel OZT layers are purely
+  decorative: each well belongs to one real action in the existing UI model, not to the
+  reference's arrangement. Each globe has one live current/max readout. Neutral glass highlights
+  do not indicate filled resource, and poison still changes the actual HP fill. SD, AG and EXP
+  remain separate meters. The skill picker clears the cast rim without moving any hotkey.
+  To regenerate these assets with Inkscape and Pillow, run `python3 tools/modern_hud/make_casting.py`.
 - **The options screen below 380dp tall** scrolls its page, and an open dropdown can be clipped by
   the pane; it takes a large UI scale in a small window. Trigger: inaccessible choices in a
   supported configuration; try bounded popup sizing first, then an outside-pane popup.
