@@ -71,10 +71,10 @@
 	overflow: hidden;
 	clip: always;
 }
-#bar_hp { left: 1dp; }
-#bar_mp { right: 1dp; }
+#bar_hp { left: 18dp; }
+#bar_mp { right: 18dp; }
 #bar_sd, #bar_ag {
-	top: 46dp;
+	left: -16dp;
 	width: 51dp;
 	height: 11dp;
 	box-sizing: border-box;
@@ -83,8 +83,10 @@
 	background-color: token(surface-recessed);
 	decorator: image(modern_hud_channel.tga fill);
 }
-#bar_sd { right: 3dp; }
-#bar_ag { left: 3dp; }
+/* x=494..545 in the strip: just after the separate current skill (ends x=494)
+   and just before the mana globe (starts x=546). Keep the previous 51×11 hit area. */
+#bar_ag { top: 35dp; }
+#bar_sd { top: 49dp; }
 
 #bar_hp .gauge-fill-horizontal, #bar_mp .gauge-fill-horizontal,
 #bar_hp .gauge-num, #bar_mp .gauge-num,
@@ -126,18 +128,19 @@
 	text-align: center;
 	pointer-events: none;
 }
-#gauges_left .resource-summary { left: 1dp; }
-#gauges_right .resource-summary { right: 1dp; }
+#gauges_left .resource-summary { left: 18dp; }
+#gauges_right .resource-summary { right: 18dp; }
 @media (max-height: 420dp) {
 	#hud_layout { height: 79dp; }
 	#skill_list { bottom: 82dp; }
 	#gauge_frame { top: -28dp; height: 79dp; }
 	#gauges_left, #gauges_right { height: 67dp; }
 	#bar_hp, #bar_mp { top: 4dp; width: 60dp; height: 60dp; border-radius: 30dp; }
-	#bar_hp, #gauges_left .resource-summary { left: 5dp; }
-	#bar_mp, #gauges_right .resource-summary { right: 5dp; }
+	#bar_hp, #gauges_left .resource-summary { left: 22dp; }
+	#bar_mp, #gauges_right .resource-summary { right: 22dp; }
 	.orb-glass { border-radius: 29dp; }
-	#bar_sd, #bar_ag { top: 38dp; }
+	#bar_ag { top: 30dp; }
+	#bar_sd { top: 44dp; }
 	.resource-summary { top: 36dp; width: 60dp; }
 }
 
@@ -165,8 +168,8 @@
 	background-color: #204383;
 	decorator: linear-gradient(to bottom, #73b3ec 0%, #3b76d1 7%, #234a99 42%, #14234e 100%);
 }
-.gauge-fill-ag { background-color: token(resource-ag); decorator: linear-gradient(to bottom, #a97bb6, token(resource-ag) 45%, #2e1736); }
-.gauge-fill-sd { background-color: token(resource-sd); decorator: linear-gradient(to bottom, #e8c073, token(resource-sd) 45%, #6c4c1a); }
+.gauge-fill-ag { background-color: token(resource-ag); decorator: linear-gradient(to bottom, #93729a, #623b70 45%, #2e1736); }
+.gauge-fill-sd { background-color: token(resource-sd); decorator: linear-gradient(to bottom, #c8a572, #997443 45%, #594222); }
 
 .gauge-num {
 	position: absolute;

@@ -21,7 +21,7 @@
 	     the skill row and the skill list. A part may overflow the unit (the skill list does), but
 	     only the unit's box is kept clear of windows. A theme styles or hides each part, and
 	     anything only one theme uses is noted where it appears. -->
-	<div id="hud_layout">
+	<div id="hud_layout" class="skill-hints-clear-hud">
 	<!-- The strip's backing: the original menu art (.frame-art), or flat zone and band fills under
 	     #gauge_frame's border, which comes after them so their backgrounds don't cover it. -->
 	<div id="hud_strip" class="hud-part">
@@ -46,12 +46,6 @@
 			<span class="gauge-num value-full">{{hp_text}}</span>
 		</div>
 		<span class="resource-summary">{{hp_text}}</span>
-		<div id="bar_sd" class="gauge-slot slot-frame slot-fill" data-attr-data-hint="sd_tooltip">
-			<div class="gauge-fill gauge-fill-sd gauge-fill-vertical" data-style-height="sd_fraction * 100 + '%'"></div>
-			<div class="gauge-fill gauge-fill-sd gauge-fill-horizontal" data-style-width="sd_fraction * 100 + '%'"></div>
-			<span class="gauge-num value-current">{{sd_current_text}}</span>
-			<span class="gauge-num value-full">{{sd_text}}</span>
-		</div>
 	</div>
 	<div id="gauges_right" class="hud-part">
 		<div id="bar_ag" class="gauge-slot slot-frame slot-fill" data-attr-data-hint="ag_tooltip">
@@ -59,6 +53,12 @@
 			<div class="gauge-fill gauge-fill-ag gauge-fill-horizontal" data-style-width="ag_fraction * 100 + '%'"></div>
 			<span class="gauge-num value-current">{{ag_current_text}}</span>
 			<span class="gauge-num value-full">{{ag_text}}</span>
+		</div>
+		<div id="bar_sd" class="gauge-slot slot-frame slot-fill" data-attr-data-hint="sd_tooltip">
+			<div class="gauge-fill gauge-fill-sd gauge-fill-vertical" data-style-height="sd_fraction * 100 + '%'"></div>
+			<div class="gauge-fill gauge-fill-sd gauge-fill-horizontal" data-style-width="sd_fraction * 100 + '%'"></div>
+			<span class="gauge-num value-current">{{sd_current_text}}</span>
+			<span class="gauge-num value-full">{{sd_text}}</span>
 		</div>
 		<div id="bar_mp" class="gauge-slot slot-frame slot-fill" data-attr-data-hint="mp_tooltip">
 			<div class="gauge-fill gauge-fill-mp gauge-fill-vertical" data-style-height="mp_fraction * 100 + '%'"></div>

@@ -87,8 +87,8 @@ with tempfile.TemporaryDirectory() as work:
     rect(iron, material, (789, 407, 1490, 432), (139, 74, 365, 5), 2)
     # Keep the copied-in cuts as separate layers: the themed document applies
     # each well exactly to one live cell, also on the compact layout.
-    rim(iron, material, (88, 158, 396, 467), 43, 40)
-    rim(iron, material, (1754, 159, 2061, 467), 597, 40)
+    rim(iron, material, (88, 158, 396, 467), 60, 40)
+    rim(iron, material, (1754, 159, 2061, 467), 580, 40)
     bake_ozt(iron, "modern_hud_casting")
     bake_ozt(bake_svg(scratch, "modern_hud_glass", 96), "modern_hud_glass")
     bake_ozt(material.crop((827, 289, 939, 407)).resize((64, 76), EDGE), "modern_hud_well")
