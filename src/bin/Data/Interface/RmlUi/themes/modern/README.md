@@ -157,13 +157,13 @@ chrome. States change brightness, contrast, background or border — never shape
 
 ## Studies and limits
 
-- **HUD resources.** HP and mana use the shared vertical fraction fills, clipped to round
-  wells seated in the same forged sill as the shortcut wells. Both their current values and full
-  current/max plates stay visible. Poison still changes the HP fill; horizontal SD and AG sit on
-  the inside shoulders and the EXP line sits below the sill.
-  The HUD reserves space for the orb silhouette; the compact-height variant reserves less.
-  Arc gauges are a separate option: `<progress direction="clockwise">` needs a `fill-image`
-  (see `engine-findings.md`).
+- **HUD resources.** The Modern bottom bar draws a single original hammered-metal cover
+  (editable vector source in `tools/modern_hud/modern_hud_casting.svg`). The cover is purely
+  decorative; its OZT keeps hit zones, action icons and exact resource fractions in the existing
+  UI model. Each globe has one current/max readout. Neutral lens highlights do not indicate
+  filled resource, and poisoned health still changes the actual fill. SD, AG and EXP remain
+  separate meters. To bake the asset with Inkscape and Pillow, run
+  `python3 tools/modern_hud/make_casting.py`.
 - **The options screen below 380dp tall** scrolls its page, and an open dropdown can be clipped by
   the pane; it takes a large UI scale in a small window. Trigger: inaccessible choices in a
   supported configuration; try bounded popup sizing first, then an outside-pane popup.

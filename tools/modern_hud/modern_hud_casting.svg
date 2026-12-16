@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original Modern HUD silhouette, inset ribs, rivets and engraved shoulders. -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="88" viewBox="0 -4 640 88">
+ <defs>
+  <linearGradient id="steel" x2="0" y2="1">
+   <stop stop-color="#514b43"/><stop offset=".2" stop-color="#343331"/><stop offset=".47" stop-color="#242425"/><stop offset=".72" stop-color="#262524"/><stop offset=".94" stop-color="#171819"/><stop offset="1" stop-color="#3c342b"/>
+  </linearGradient>
+  <linearGradient id="edge" x2="0" y2="1">
+   <stop stop-color="#958575"/><stop offset=".31" stop-color="#776755"/><stop offset=".39" stop-color="#25211d"/><stop offset=".65" stop-color="#242322"/><stop offset=".91" stop-color="#755e4a"/><stop offset="1" stop-color="#302a25"/>
+  </linearGradient>
+  <linearGradient id="well" x2="0" y2="1">
+   <stop stop-color="#0b0b0c"/><stop offset=".2" stop-color="#1b1918"/><stop offset=".81" stop-color="#111212"/><stop offset="1" stop-color="#302820"/>
+  </linearGradient>
+  <radialGradient id="rivet" cx=".28" cy=".21" r=".75">
+   <stop stop-color="#a29072"/><stop offset=".36" stop-color="#685746"/><stop offset="1" stop-color="#201e1c"/>
+  </radialGradient>
+  <path id="iron" d="M2 62 7 56 5 45 9 37 7 28C12 8 23-2 43-2c20 .4 32 12 38 29
+   5.8 15 13.6 14.3 22 12.6l10-2.6 7.5 4.4 12 .5 7.7-5.3h359.6l8.7 5.5 14-.7 9.5-4.4 9 2.8
+   c8.4 1.7 16 2.4 22-12.8 6.2-17 18-29 34-29 20 0 32 10 38 30l-2 9 4 8-2 11 5 6-7 4.2
+   -7 .8-4 4.6-13 2.3-8 5-15-.8-14 3.5-17-1.6-11 1.2h-416l-11-1.2-18 1.6-14-3.5-15 .8-8-5-13-2.5-4-4.6-7-.8z"/>
+  <path id="engraving" d="M69 34c7-3 15 1 21 7 8 7 15 5 24 2 9-2 13-.5 23 1.5
+   M69 38c10-3 16 4 23 9 11 6 18 2 30 .4 5-.9 11 0 14 1.5
+   M70 43c10-.9 16 6.5 24 10 12 4.9 21 1 32-.7 5-.8 10-.4 14 .8
+   M71 49c11 1.4 15 7.3 24 9.3 11 2.5 19-.6 27-1.9 5-.8 13-.8 17.7.7
+   M71 55c10 2 16 6.5 25 7.5 10 1.2 18-2.6 25-2.9 9-.7 14-.4 17 1
+   M69 61c11 5.7 16 7.4 25 7.8 10 .7 17-2.8 26-3.3"/>
+  <g id="shoulder">
+   <path d="M73 30c9 3 19 13 29 13 8.5.1 16-4.5 30 1l8.5-1.2v25.5l-8 3.6-29.5 1.3-16 3-14-4.2-9-13z" fill="url(#well)" stroke="#211d19" stroke-width="1.1"/>
+   <use xlink:href="#engraving" transform="translate(0 .72)" fill="none" stroke="#131212" stroke-width="1.18" stroke-linecap="round"/>
+   <use xlink:href="#engraving" fill="none" stroke="#73614d" stroke-opacity=".64" stroke-width=".58" stroke-linecap="round"/>
+   <path d="M112 44c6-.1 10-1.6 14 .3m-12 9c6-1.6 11-2.7 17-2.1M101 67c4.5.3 9-.9 13-1.8"
+         fill="none" stroke="#a48a6a" stroke-opacity=".5" stroke-width=".46" stroke-linecap="round"/>
+   <path d="m8 56 3.4-2 4 .3-2 3-1.5 4.8 4 5.3m55 3.7 5 3.8 7-.6M66 14l5 6m5 5 2 3.8"
+         fill="none" stroke="#6e5c4c" stroke-opacity=".6" stroke-width=".6" stroke-linecap="round"/>
+   <circle cx="10.6" cy="61.4" r="2.55" fill="#121212" stroke="#514435" stroke-width=".7"/>
+   <circle cx="10.6" cy="61.4" r="1.52" fill="url(#rivet)"/>
+   <circle cx="82.7" cy="69.6" r="2.2" fill="#131313" stroke="#514435" stroke-width=".6"/>
+   <circle cx="82.7" cy="69.6" r="1.28" fill="url(#rivet)"/>
+   <circle cx="139.8" cy="41.3" r="2.45" fill="#111112" stroke="#4b4133" stroke-width=".7"/>
+   <circle cx="139.8" cy="41.3" r="1.45" fill="url(#rivet)"/>
+  </g>
+  <g id="mount">
+   <circle cx="43" cy="36" r="37.1" fill="#0c0c0d" stroke="#292621" stroke-width="2.8"/>
+   <circle cx="43" cy="36" r="35.9" fill="url(#well)" stroke="url(#edge)" stroke-width="1.7"/>
+   <circle cx="43" cy="36" r="34.4" fill="#101214" stroke="#141314" stroke-width=".8"/>
+   <path d="M15 14c5-7 13-12 24-13m26 9 5 6m5 35-4 7m-39 11 13 1" fill="none" stroke="#bca285" stroke-opacity=".51" stroke-width=".68" stroke-linecap="round"/>
+   <path d="M24 6l1.5 3m43 4-2 2.1m3.3 46-2.1-2m-51-2.3 2.2-1.5" stroke="#36251c" stroke-width="1"/>
+  </g>
+ </defs>
+ <use xlink:href="#iron" transform="translate(0 1.45)" fill="#080809" fill-opacity=".85" stroke="#080809" stroke-width="2"/>
+ <use xlink:href="#iron" fill="url(#steel)" stroke="url(#edge)" stroke-width="1.5" stroke-linejoin="round"/>
+ <path d="M138 39h364l6.5 6v26.3l-5.5 5.3H137l-5.5-5.3V45z" fill="#191817" stroke="#44392e" stroke-width=".9"/>
+ <path d="M145 42h350l5 4.8v24.2l-4.9 3.2H145l-4.8-3.2V46.8z" fill="url(#well)" stroke="#0a0a0a" stroke-width="1.1"/>
+ <path d="M146 41.5h147m8.5 0h193m-350 34.8h149m10 0h191" stroke="#685b4a" stroke-opacity=".66" stroke-width=".6"/>
+ <path d="M293 42c.9-1.8 2.5-2.7 4.3-3.4 1.7.7 3.2 1.6 4.3 3.4-1.2 1.3-2.5 1.7-4.3 2.5-1.7-.7-3.1-1.4-4.3-2.5z"
+       fill="#211e1b" stroke="#756654" stroke-opacity=".75" stroke-width=".51"/>
+ <use xlink:href="#shoulder"/>
+ <use xlink:href="#shoulder" transform="translate(640 0) scale(-1 1)"/>
+ <use xlink:href="#mount"/>
+ <use xlink:href="#mount" transform="translate(640 0) scale(-1 1)"/>
+ <path d="M34 77.5c18 4.6 34-1.1 49-.1 7 .3 12.2 2 17.2 1.3m439.6 0c5 .7 10.2-2 17.2-1.3 15-1 31 4.7 49 .1M109 40l2.5 .7m123-3.8 10 .4m161-.6 7 .4m118 3.4 3-.8"
+       fill="none" stroke="#a68660" stroke-opacity=".6" stroke-width=".58"/>
+</svg>

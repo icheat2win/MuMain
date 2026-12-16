@@ -43,36 +43,49 @@
 	background-color: rgba(10, 10, 10, 150);
 }
 
-/* Round wells share the sill. The orb feet overlap the rail and amount plates;
-   the inner shoulders carry the still-horizontal SD and AG meters. */
+/* The casting is decorative and sits behind the unchanged action targets and icons. */
+#gauge_fill_left, #gauge_fill_right, #item_band_fill, #skill_band_fill { display: none; }
+#gauge_frame {
+	position: absolute;
+	left: 0;
+	top: -37dp;
+	width: 640dp;
+	height: 88dp;
+	decorator: image(modern_hud_casting.tga fill);
+	pointer-events: none;
+}
+
+/* Place the live liquid into the artwork's recessed orbs. A neutral lens highlight
+   remains visible at zero without faking a fill. */
 .gauge-slot { position: absolute; pointer-events: auto; }
 #bar_hp, #bar_mp {
 	top: 5dp;
-	width: 60dp;
-	height: 60dp;
+	width: 68dp;
+	height: 68dp;
 	box-sizing: border-box;
-	border: 2dp token(metal-warm-edge);
-	border-radius: 30dp;
-	background-color: token(surface-recessed);
-	box-shadow: 0 2dp 4dp rgba(0, 0, 0, 190),
-		0 0 0 1dp token(border-outer), inset 0 2dp 4dp rgba(0, 0, 0, 200);
+	border: 1dp token(border-outer);
+	border-radius: 34dp;
+	background-color: #111318;
 	overflow: hidden;
-	/* RmlUi needs explicit clipping for an absolute-positioned vertical fill. */
 	clip: always;
 }
 #bar_hp { left: 1dp; }
 #bar_mp { right: 1dp; }
 #bar_sd, #bar_ag {
 	top: 46dp;
-	width: 54dp;
-	height: 12dp;
+	width: 51dp;
+	height: 11dp;
 	box-sizing: border-box;
+	border: 0dp token(border-inner);
+	border-radius: 2dp;
+	background-color: token(surface-recessed);
+	box-shadow: inset 0 0 0 1dp token(border-outer), 0 1dp 0 token(border-rail);
 }
 #bar_sd { right: 3dp; }
 #bar_ag { left: 3dp; }
 
 #bar_hp .gauge-fill-horizontal, #bar_mp .gauge-fill-horizontal,
-#bar_hp .value-full, #bar_mp .value-full,
+#bar_hp .gauge-num, #bar_mp .gauge-num,
 #bar_sd .value-full, #bar_ag .value-full { display: none; }
 #bar_hp .gauge-fill-vertical, #bar_mp .gauge-fill-vertical {
 	display: block;
@@ -82,115 +95,50 @@
 	width: 100%;
 	pointer-events: none;
 }
-#bar_hp .value-current, #bar_mp .value-current { display: block; font-size: 9dp; }
 #bar_sd .value-current, #bar_ag .value-current { display: block; font-size: 8dp; }
+.orb-glass {
+	position: absolute;
+	left: 0;
+	top: 0;
+	width: 100%;
+	height: 100%;
+	border-radius: 33dp;
+	decorator: radial-gradient(ellipse at 34% 18%, rgba(244, 228, 223, 108) 0%, rgba(218, 210, 206, 35) 22%,
+		rgba(92, 102, 122, 18) 49%, rgba(2, 4, 8, 118) 83%, rgba(0, 0, 0, 164) 100%);
+	box-shadow: inset 1dp 2dp 4dp rgba(110, 108, 108, 40);
+	pointer-events: none;
+}
 
-/* The existing numerical current/max binding is outside the orb's mask so
-   two 10-digit values still fit. A plate is decorative, never a click target. */
+/* One live current/max readout per globe. Keep it over, rather than inside, the
+   round mask so two maximum-width values can wrap at their existing spaces. */
 .resource-summary {
 	position: absolute;
-	left: 3dp;
-	right: 3dp;
-	top: 63dp;
-	height: 13dp;
-	box-sizing: border-box;
+	top: 43dp;
+	width: 68dp;
 	display: block;
-	background-color: token(surface-recessed);
-	decorator: linear-gradient(to bottom, token(metal-rail), token(surface-recessed));
-	border-top: 1dp token(metal-warm-edge);
-	border-bottom: 1dp token(border-outer);
-	border-radius: 2dp;
 	font-family: "token(font-body)";
 	font-size: 8dp;
-	line-height: 11dp;
+	line-height: 10dp;
 	font-weight: bold;
-	white-space: nowrap;
-	color: #ffffff;
+	white-space: normal;
+	color: #f0dfc8;
+	font-effect: outline(1px #100e0c);
 	text-align: center;
 	pointer-events: none;
 }
+#gauges_left .resource-summary { left: 1dp; }
+#gauges_right .resource-summary { right: 1dp; }
 @media (max-height: 420dp) {
 	#hud_layout { height: 79dp; }
+	#gauge_frame { top: -28dp; height: 79dp; }
 	#gauges_left, #gauges_right { height: 67dp; }
-	#bar_hp, #bar_mp { top: 4dp; width: 52dp; height: 52dp; border-radius: 26dp; }
+	#bar_hp, #bar_mp { top: 4dp; width: 60dp; height: 60dp; border-radius: 30dp; }
+	#bar_hp, #gauges_left .resource-summary { left: 5dp; }
+	#bar_mp, #gauges_right .resource-summary { right: 5dp; }
+	.orb-glass { border-radius: 29dp; }
 	#bar_sd, #bar_ag { top: 38dp; }
-	.resource-summary { top: 54dp; }
-	#bar_hp .value-current, #bar_mp .value-current { font-size: 8dp; }
+	.resource-summary { top: 36dp; width: 60dp; }
 }
-
-.slot-frame {
-	border: 1dp token(border-frame);
-	border-radius: token(radius-sm)dp;
-}
-.slot-fill {
-	background-color: rgba(10, 10, 10, 150);
-}
-
-/* One forged surface from end to end. Insets and the warmer bevel are painted
-   under orb/slot contents; the narrow rails never intercept clicks. */
-#hud_strip {
-	background-color: token(metal-rail-dark);
-	decorator: linear-gradient(to bottom, token(metal-rail) 0%, token(surface-recessed) 32%,
-		token(surface-deep) 82%, token(metal-rail) 100%);
-	border-top: 1dp token(metal-warm-edge);
-	border-bottom: 1dp token(border-outer);
-	border-radius: 4dp;
-	box-sizing: border-box;
-	box-shadow: inset 0 1dp 0 token(border-frame), 0 1dp 3dp rgba(0, 0, 0, 155);
-}
-#gauge_frame {
-	position: absolute;
-	left: 1dp;
-	top: 2dp;
-	width: 638dp;
-	height: 36dp;
-	box-sizing: border-box;
-	border-top: 1dp token(border-rail);
-	border-bottom: 1dp token(border-rail);
-	pointer-events: none;
-}
-#gauge_fill_left, #gauge_fill_right {
-	position: absolute;
-	top: 12dp;
-	width: 141dp;
-	height: 24dp;
-	pointer-events: none;
-}
-#gauge_fill_left {
-	left: 1dp;
-	decorator: linear-gradient(to right, token(metal-rail) 0%, token(surface-deep) 100%);
-}
-#gauge_fill_right {
-	right: 1dp;
-	decorator: linear-gradient(to left, token(metal-rail) 0%, token(surface-deep) 100%);
-}
-#frame_left, #frame_right {
-	display: block;
-	position: absolute;
-	top: 8dp;
-	width: 136dp;
-	height: 2dp;
-	pointer-events: none;
-}
-#frame_left {
-	left: 5dp;
-	decorator: linear-gradient(to right, token(metal-warm-edge), token(border-outer));
-}
-#frame_right {
-	right: 5dp;
-	decorator: linear-gradient(to left, token(metal-warm-edge), token(border-outer));
-}
-#item_band_fill, #skill_band_fill {
-	position: absolute;
-	top: 1dp;
-	height: 37dp;
-	background-color: token(surface-deep);
-	border-radius: 3dp;
-	box-shadow: inset 0 1dp 0 token(border-recessed);
-	pointer-events: none;
-}
-#item_band_fill  { left: 142dp; width: 152dp; }
-#skill_band_fill { left: 296dp; width: 201dp; }
 
 /* The original RenderCenterFrame() quad, RenderColorQuadARGB(222, kHudTop, 160, 40, 0x40FFFFFF),
    shown while the hotkey row is on its upper set; one pixel lower so it leaves the strip's top
@@ -207,9 +155,15 @@
 }
 /* background-color is the reliable base color; a live-resized gradient decorator alone has
    rendered solid white once, so it's layered on top as an enhancement, not relied on alone. */
-.gauge-fill-hp { background-color: token(resource-hp); decorator: radial-gradient(ellipse at 32% 18%, #ff8f7a, #bb2336 55%, #4b0915); }
+.gauge-fill-hp {
+	background-color: #8e1518;
+	decorator: linear-gradient(to bottom, #f46646 0%, #ae2927 7%, #80141d 38%, #4a1018 100%);
+}
 .gauge-fill-hp.poisoned { background-color: #4caf50; decorator: radial-gradient(ellipse at 32% 18%, #a0eab0, #4caf50 54%, #164624); }
-.gauge-fill-mp { background-color: token(resource-mp); decorator: radial-gradient(ellipse at 32% 18%, #8cc9ff, #2d66c0 55%, #0b1c47); }
+.gauge-fill-mp {
+	background-color: #204383;
+	decorator: linear-gradient(to bottom, #73b3ec 0%, #3b76d1 7%, #234a99 42%, #14234e 100%);
+}
 .gauge-fill-ag { background-color: token(resource-ag); decorator: linear-gradient(to bottom, #a97bb6, token(resource-ag) 45%, #2e1736); }
 .gauge-fill-sd { background-color: token(resource-sd); decorator: linear-gradient(to bottom, #e8c073, token(resource-sd) 45%, #6c4c1a); }
 
@@ -237,16 +191,20 @@
 	position: absolute;
 	left: 2dp;
 	right: 1dp;
-	top: 0;
-	bottom: 0;
+	top: 1dp;
+	bottom: 2dp;
+	border: 0dp token(border-frame);
+	border-radius: 2dp;
+	background-color: #141313;
+	box-shadow: inset 0 0 0 1dp token(border-outer);
 }
 #exp_fill {
 	position: absolute;
 	left: 0;
 	top: 0;
 	height: 100%;
-	background-color: #d6a83c;
-	border-top: 1dp rgba(255, 255, 255, 120);
+	background-color: #9c7b56;
+	decorator: linear-gradient(to bottom, #c0a885 0%, #8b714e 55%, #60472d 100%);
 }
 #exp_digit {
 	position: absolute;
@@ -268,11 +226,11 @@
 #skill_slot_0, #skill_slot_1, #skill_slot_2, #skill_slot_3, #skill_slot_4,
 #current_skill_slot {
 	border: 0dp token(border-frame);
-	background-color: token(surface-recessed);
-	decorator: linear-gradient(to bottom, token(surface-raised), token(surface-deep) 44%);
-	box-shadow: inset 0 0 0 1dp token(border-frame), inset 0 -2dp 0 token(border-outer);
+	background-color: #101011;
+	decorator: linear-gradient(to bottom, #181717 0%, #0d0e0e 70%, #1c1a17 100%);
+	box-shadow: inset 0 0 0 1dp #312a23, inset 0 -1dp 0 #60503e;
 }
-#current_skill_slot { box-shadow: inset 0 0 0 1dp token(metal-warm-edge), inset 0 -2dp 0 token(border-outer); }
+#current_skill_slot { box-shadow: inset 0 0 0 1dp #473a2d, inset 0 -1dp 0 #786347; }
 
 /* Real hover/click targets -- opt back into pointer-events (inherited `none` from body,
    base.rcss's pointer-events trap). */
@@ -302,7 +260,7 @@
 	font-weight: bold;
 	font-family: "token(font-body)";
 	font-effect: outline(1px #000000);
-	font-size: 10dp;
+	font-size: 9dp;
 	line-height: 10dp;
 	white-space: nowrap;
 	z-index: 1;
@@ -335,7 +293,7 @@
 	font-weight: bold;
 	font-family: "token(font-body)";
 	font-effect: outline(1px #000000);
-	font-size: 10dp;
+	font-size: 9dp;
 	line-height: 10dp;
 	white-space: nowrap;
 	z-index: 1;
