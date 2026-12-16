@@ -28,7 +28,7 @@
 #hud_strip    { margin-left: -320dp; bottom: 10dp; width: 640dp; height: 41dp; }
 #gauges_left  { margin-left: -312dp; bottom: 11dp; width: 124dp; height: 76dp; }
 #gauges_right { margin-left: 190dp;  bottom: 11dp; width: 122dp; height: 76dp; }
-#exp          { margin-left: -320dp; bottom: 4dp;  width: 640dp; height: 6dp; }
+#exp          { margin-left: -175dp; bottom: 3dp;  width: 350dp; height: 10dp; }
 #item_slots   { margin-left: -208dp; bottom: 11dp; width: 128dp; height: 38dp; }
 #skill_slots  { margin-left: -73dp; bottom: 10dp; width: 194dp; height: 41dp; }
 /* Near the right orb, the original 52dp row intersected the top of the bezel.
@@ -240,39 +240,57 @@
 /* left = original anchor (bar center) minus half the fixed 160px width, replacing
    translateX(-50%) -- see the comment above for why. */
 
-/* EXP across the whole strip. pointer-events:auto is required so its hint can show. */
+/* Forged EXP rail. The built-in fraction is the current decile, the label is
+   the same localized total used in the native tooltip. Keep hit testing on #exp. */
 #exp { pointer-events: auto; }
 #exp_track {
 	position: absolute;
-	left: 141dp;
-	right: 141dp;
+	left: 0dp;
+	right: 0dp;
 	top: 1dp;
-	bottom: 2dp;
-	border: 0dp token(border-frame);
+	height: 5dp;
+	border: 1dp #382d25;
+	border-top-color: #6b5543;
+	border-bottom-color: #544031;
+	border-radius: 4dp;
+	background-color: #0c0a0c;
+	box-shadow: 0 1dp 1dp #070709;
+	pointer-events: none;
+}
+#exp_channel {
+	position: absolute;
+	left: 2dp;
+	right: 2dp;
+	top: 1dp;
+	height: 3dp;
+	overflow: hidden;
 	border-radius: 2dp;
-	background-color: rgba(10, 9, 8, 128);
+	background-color: #171319;
+	pointer-events: none;
 }
 #exp_fill {
 	position: absolute;
 	left: 0;
 	top: 0;
 	height: 100%;
-	background-color: #786087;
-	decorator: linear-gradient(to bottom, #a28db4 0%, #766389 55%, #554562 100%);
+	decorator: linear-gradient(to bottom, #b29dcb 0%, #9579ae 36%, #694e81 71%, #4b365a 100%);
+	pointer-events: none;
 }
 #exp_digit {
 	position: absolute;
 	left: 50%;
-	margin-left: -24dp;
-	width: 48dp;
-	top: -2dp;
-	line-height: 10dp;
+	margin-left: -42dp;
+	width: 84dp;
+	top: 0dp;
+	line-height: 9dp;
 	text-align: center;
-	background-color: #141210;
-	color: #e7dac7;
+	background-color: #191413;
+	decorator: linear-gradient(to bottom, #2c221b 0%, #181413 37%, #120f10 80%, #30241b 100%);
+	color: #f0dfc7;
 	font-effect: outline(1px #080708);
 	font-family: "token(font-body)";
 	font-size: 7dp;
+	white-space: nowrap;
 	pointer-events: none;
 }
 
