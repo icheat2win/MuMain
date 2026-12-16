@@ -38,3 +38,33 @@ Regenerate the original asset from this folder, with Python and Pillow:
 ```sh
 python3 make_ashlar.py lorencia-ashlar-preview/Object1/c_wall04.OZJ
 ```
+
+## Independent blue-hour colour grade
+
+The optional `grading-preview/World1.png` is an original 32³ lookup table for
+Lorencia only. Neither this table nor the ashlar pilot is shipped. Deep and
+lower midtones shift towards slate blue, while blacks, bright highlights and
+warm torch colours are protected. The generator checks every cube point and
+the quantized PNG rows for luminance increases and highlight changes.
+
+Isolate the grade before combining it with the lighting or stone:
+
+1. Back up or note the absence of the fixture's `Data/Grading/World1.png`.
+   Keep **Enhanced**, **Bloom and colour grading** on, with default 100%
+   grading strength and authoring preview, and keep the shipped look and
+   stock texture pack. Capture the baseline at the same camera and location.
+2. Copy the preview PNG to `Data/Grading/World1.png` in the fixture only.
+   Re-enter Lorencia from another map or restart the client: the LUT loads
+   on map entry, not on `$look load`. Confirm the `render` log reports the
+   loaded map-0 table. Capture the same camera, position and graphics settings.
+3. Compare shadows, bright torch pools and NPC silhouettes before separately
+   trying the lighting candidate and texture. Restore by replacing the backed
+   up file (or removing the test file if originally absent), then re-enter or
+   restart again.
+
+From the repository root, regenerate with stock Python (no input art):
+
+```sh
+python3 docs/previews/lorencia-blue-hour/make_blue_hour_lut.py \
+  docs/previews/lorencia-blue-hour/grading-preview/World1.png
+```
