@@ -1,7 +1,5 @@
-/* Modern theme for CWindowMenu: the same six rows at the original's place above the bottom HUD's
-   right end, on the modern forged-panel surface instead of the command frame art. Geometry is the
-   legacy one (reference px on #screen's HUD board, see window_menu.rml); the look
-   comes from the modern tokens. */
+/* Modern CWindowMenu: six unchanged rows above the right end of the bottom HUD.
+   The panel belongs to the scaled reference board; the Modern HUD is measured in dp. */
 
 #screen {
 	pointer-events: none;
@@ -10,7 +8,9 @@
 #panel {
 	position: absolute;
 	left: 528px;
-	top: 284px;
+	/* Keep the original bottom inset where it is already safe. Convert the Modern HUD's
+	   88dp envelope and an 8dp gap to board coordinates before the board scales it. */
+	bottom: max(48px, calc(96dp / var(--root-scale, 1)));
 	width: 112px;
 	height: 146px;
 	font-family: "token(font-body)";
@@ -21,6 +21,11 @@
 	border-bottom-color: #67482c;
 	box-shadow: 0 4px 11px rgba(0, 0, 0, 205), inset 0 0 0 1px #0e0b09;
 	pointer-events: auto;
+}
+
+/* The short-viewport HUD envelope is 79dp; keep the same gap without lifting the panel farther. */
+@media (max-height: 420dp) {
+	#panel { bottom: max(48px, calc(87dp / var(--root-scale, 1))); }
 }
 
 #back {
