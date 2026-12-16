@@ -111,6 +111,23 @@
 	pointer-events: none;
 }
 
+/* Bottom-anchored tonal grain is clipped by the actual liquid height and then by
+   the globe. This avoids stretching the pattern or painting it into empty glass. */
+#bar_hp .gauge-fill-vertical, #bar_mp .gauge-fill-vertical { overflow: hidden; clip: always; }
+.orb-liquid-grain {
+	position: absolute;
+	left: 0;
+	bottom: 0;
+	width: 100%;
+	height: 66dp;
+	decorator: image(modern_hud_liquid_grain.tga fill);
+	pointer-events: none;
+}
+.gauge-fill-hp.poisoned .orb-liquid-grain { display: none; }
+@media (max-height: 420dp) {
+	.orb-liquid-grain { height: 58dp; }
+}
+
 /* One live current/max readout per globe. Keep it over, rather than inside, the
    round mask so two maximum-width values can wrap at their existing spaces. */
 .resource-summary {

@@ -39,7 +39,7 @@
 	     (.value-full); a theme shows one. -->
 	<div id="gauges_left" class="hud-part">
 		<div id="bar_hp" class="gauge-slot slot-frame slot-fill" data-attr-data-hint="hp_tooltip">
-			<div id="bar_hp_fill" class="gauge-fill gauge-fill-hp gauge-fill-vertical" data-class-poisoned="poisoned" data-style-height="hp_fraction * 100 + '%'"></div>
+			<div id="bar_hp_fill" class="gauge-fill gauge-fill-hp gauge-fill-vertical" data-class-poisoned="poisoned" data-style-height="hp_fraction * 100 + '%'"><div class="orb-liquid-grain" data-if="hp_fraction &gt; 0"></div></div>
 			<div class="gauge-fill gauge-fill-hp gauge-fill-horizontal" data-class-poisoned="poisoned" data-style-width="hp_fraction * 100 + '%'"></div>
 			<div class="orb-glass"></div>
 			<span class="gauge-num value-current">{{hp_current_text}}</span>
@@ -61,7 +61,7 @@
 			<span class="gauge-num value-full">{{sd_text}}</span>
 		</div>
 		<div id="bar_mp" class="gauge-slot slot-frame slot-fill" data-attr-data-hint="mp_tooltip">
-			<div class="gauge-fill gauge-fill-mp gauge-fill-vertical" data-style-height="mp_fraction * 100 + '%'"></div>
+			<div class="gauge-fill gauge-fill-mp gauge-fill-vertical" data-style-height="mp_fraction * 100 + '%'"><div class="orb-liquid-grain" data-if="mp_fraction &gt; 0"></div></div>
 			<div class="gauge-fill gauge-fill-mp gauge-fill-horizontal" data-style-width="mp_fraction * 100 + '%'"></div>
 			<div class="orb-glass"></div>
 			<span class="gauge-num value-current">{{mp_current_text}}</span>
