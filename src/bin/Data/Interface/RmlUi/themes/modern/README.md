@@ -158,8 +158,9 @@ chrome. States change brightness, contrast, background or border — never shape
 ## Studies and limits
 
 - **HUD resources.** HP and mana use the shared vertical fraction fills, clipped to round
-  wells; their current values remain visible and their localized hints contain current/max.
-  Poison still changes the HP fill, and the horizontal SD, AG and EXP gauges remain separate.
+  wells seated in the same forged sill as the shortcut wells. Both their current values and full
+  current/max plates stay visible. Poison still changes the HP fill; horizontal SD and AG sit on
+  the inside shoulders and the EXP line sits below the sill.
   The HUD reserves space for the orb silhouette; the compact-height variant reserves less.
   Arc gauges are a separate option: `<progress direction="clockwise">` needs a `fill-image`
   (see `engine-findings.md`).

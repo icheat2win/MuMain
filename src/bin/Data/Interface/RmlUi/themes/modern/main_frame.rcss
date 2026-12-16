@@ -26,8 +26,8 @@
 }
 /* HP and MP orbs flank the action strip, with SD and AG in the rails below them. */
 #hud_strip    { margin-left: -320dp; bottom: 10dp; width: 640dp; height: 41dp; }
-#gauges_left  { margin-left: -312dp; bottom: 17dp; width: 124dp; height: 71dp; }
-#gauges_right { margin-left: 190dp;  bottom: 17dp; width: 122dp; height: 71dp; }
+#gauges_left  { margin-left: -312dp; bottom: 11dp; width: 124dp; height: 76dp; }
+#gauges_right { margin-left: 190dp;  bottom: 11dp; width: 122dp; height: 76dp; }
 #exp          { margin-left: -320dp; bottom: 4dp;  width: 640dp; height: 6dp; }
 #item_slots   { margin-left: -174dp; bottom: 11dp; width: 146dp; height: 38dp; }
 #skill_slots  { margin-left: -20dp;  bottom: 10dp; width: 194dp; height: 41dp; }
@@ -43,32 +43,37 @@
 	background-color: rgba(10, 10, 10, 150);
 }
 
-/* These are the existing resource slots, tooltips and live fill bindings. The orb
-   clips its bottom-anchored fill to the circular edge, even when the fill itself is
-   an absolutely-positioned child (RmlUi's clip: always). Paint the empty well even at zero. */
-.gauge-slot {
-	position: absolute;
-	pointer-events: auto;
-}
+/* Round wells share the sill. The orb feet overlap the rail and amount plates;
+   the inner shoulders carry the still-horizontal SD and AG meters. */
+.gauge-slot { position: absolute; pointer-events: auto; }
 #bar_hp, #bar_mp {
-	top: 0dp;
+	top: 5dp;
 	width: 60dp;
 	height: 60dp;
 	box-sizing: border-box;
 	border: 2dp token(metal-warm-edge);
 	border-radius: 30dp;
 	background-color: token(surface-recessed);
-	box-shadow: 0 2dp 4dp rgba(0, 0, 0, 170), 0 0 0 1dp token(border-frame);
+	box-shadow: 0 2dp 4dp rgba(0, 0, 0, 190),
+		0 0 0 1dp token(border-outer), inset 0 2dp 4dp rgba(0, 0, 0, 200);
 	overflow: hidden;
+	/* RmlUi needs explicit clipping for an absolute-positioned vertical fill. */
 	clip: always;
 }
-#bar_hp { left: 32dp; }
-#bar_mp { left: 31dp; }
-#bar_sd { left: 0dp; top: 62dp; width: 124dp; height: 9dp; }
-#bar_ag { left: 0dp; top: 62dp; width: 122dp; height: 9dp; }
+#bar_hp { left: 1dp; }
+#bar_mp { right: 1dp; }
+#bar_sd, #bar_ag {
+	top: 46dp;
+	width: 54dp;
+	height: 12dp;
+	box-sizing: border-box;
+}
+#bar_sd { right: 3dp; }
+#bar_ag { left: 3dp; }
 
 #bar_hp .gauge-fill-horizontal, #bar_mp .gauge-fill-horizontal,
-#bar_hp .value-full, #bar_mp .value-full { display: none; }
+#bar_hp .value-full, #bar_mp .value-full,
+#bar_sd .value-full, #bar_ag .value-full { display: none; }
 #bar_hp .gauge-fill-vertical, #bar_mp .gauge-fill-vertical {
 	display: block;
 	position: absolute;
@@ -77,64 +82,116 @@
 	width: 100%;
 	pointer-events: none;
 }
-#bar_hp .value-current, #bar_mp .value-current {
+#bar_hp .value-current, #bar_mp .value-current { display: block; font-size: 9dp; }
+#bar_sd .value-current, #bar_ag .value-current { display: block; font-size: 8dp; }
+
+/* The existing numerical current/max binding is outside the orb's mask so
+   two 10-digit values still fit. A plate is decorative, never a click target. */
+.resource-summary {
+	position: absolute;
+	left: 3dp;
+	right: 3dp;
+	top: 63dp;
+	height: 13dp;
+	box-sizing: border-box;
 	display: block;
-	font-size: 9dp;
-	/* Outlined current value fits all ten digits of the underlying stat; the existing
-	   localized tooltip still gives the full current/max readout. */
+	background-color: token(surface-recessed);
+	decorator: linear-gradient(to bottom, token(metal-rail), token(surface-recessed));
+	border-top: 1dp token(metal-warm-edge);
+	border-bottom: 1dp token(border-outer);
+	border-radius: 2dp;
+	font-family: "token(font-body)";
+	font-size: 8dp;
+	line-height: 11dp;
+	font-weight: bold;
+	white-space: nowrap;
+	color: #ffffff;
+	text-align: center;
+	pointer-events: none;
 }
 @media (max-height: 420dp) {
 	#hud_layout { height: 79dp; }
-	#gauges_left, #gauges_right { height: 62dp; }
-	#bar_hp, #bar_mp { width: 52dp; height: 52dp; border-radius: 26dp; }
-	#bar_hp { left: 36dp; }
-	#bar_mp { left: 35dp; }
-	#bar_sd, #bar_ag { top: 53dp; }
+	#gauges_left, #gauges_right { height: 67dp; }
+	#bar_hp, #bar_mp { top: 4dp; width: 52dp; height: 52dp; border-radius: 26dp; }
+	#bar_sd, #bar_ag { top: 38dp; }
+	.resource-summary { top: 54dp; }
 	#bar_hp .value-current, #bar_mp .value-current { font-size: 8dp; }
 }
 
-/* One continuous top edge spanning the full row instead of three separately-outlined pieces --
-   no fill of its own: RmlUi paints after the still-legacy potion/skill icons in the middle, so a
-   background here would hide them. #gauge_fill_left/right carry the actual fill, restricted to
-   the icon-free zones. */
-#gauge_frame {
-	position: absolute;
-	left: 0dp;
-	top: 0dp;
-	width: 640dp;
-	height: 41dp;
-	border-top: 1dp token(border-frame);
-	pointer-events: none;
+.slot-frame {
+	border: 1dp token(border-frame);
+	border-radius: token(radius-sm)dp;
+}
+.slot-fill {
+	background-color: rgba(10, 10, 10, 150);
 }
 
-/* The strip's backing, four segments end to end under #gauge_frame's border: the gauge zones at
-   each end, the item and skill bands between. Rounded only on the strip's outer corners. */
-#gauge_fill_left {
+/* One forged surface from end to end. Insets and the warmer bevel are painted
+   under orb/slot contents; the narrow rails never intercept clicks. */
+#hud_strip {
+	background-color: token(metal-rail-dark);
+	decorator: linear-gradient(to bottom, token(metal-rail) 0%, token(surface-recessed) 32%,
+		token(surface-deep) 82%, token(metal-rail) 100%);
+	border-top: 1dp token(metal-warm-edge);
+	border-bottom: 1dp token(border-outer);
+	border-radius: 4dp;
+	box-sizing: border-box;
+	box-shadow: inset 0 1dp 0 token(border-frame), 0 1dp 3dp rgba(0, 0, 0, 155);
+}
+#gauge_frame {
 	position: absolute;
-	left: 0dp;
-	top: 0dp;
-	width: 140dp;
-	height: 41dp;
-	background-color: rgba(10, 10, 10, 150);
-	border-radius: 3dp 0 0 3dp;
+	left: 1dp;
+	top: 2dp;
+	width: 638dp;
+	height: 36dp;
+	box-sizing: border-box;
+	border-top: 1dp token(border-rail);
+	border-bottom: 1dp token(border-rail);
 	pointer-events: none;
+}
+#gauge_fill_left, #gauge_fill_right {
+	position: absolute;
+	top: 12dp;
+	width: 141dp;
+	height: 24dp;
+	pointer-events: none;
+}
+#gauge_fill_left {
+	left: 1dp;
+	decorator: linear-gradient(to right, token(metal-rail) 0%, token(surface-deep) 100%);
 }
 #gauge_fill_right {
+	right: 1dp;
+	decorator: linear-gradient(to left, token(metal-rail) 0%, token(surface-deep) 100%);
+}
+#frame_left, #frame_right {
+	display: block;
 	position: absolute;
-	left: 502dp;
-	top: 0dp;
-	width: 138dp;
-	height: 41dp;
-	background-color: rgba(10, 10, 10, 150);
-	border-radius: 0 3dp 3dp 0;
+	top: 8dp;
+	width: 136dp;
+	height: 2dp;
 	pointer-events: none;
 }
-/* The item band backs #item_slots, the skill band #skill_slots (292-502 pads the skill icons'
-   300-494 by 8px a side, as the item band pads the potions), so the segments meet flush. Keep them
-   in step with those parts' rules above. */
-#item_band_fill, #skill_band_fill { position: absolute; top: 0dp; }
-#item_band_fill  { left: 140dp; width: 152dp; height: 41dp; }
-#skill_band_fill { left: 292dp; width: 210dp; height: 41dp; }
+#frame_left {
+	left: 5dp;
+	decorator: linear-gradient(to right, token(metal-warm-edge), token(border-outer));
+}
+#frame_right {
+	right: 5dp;
+	decorator: linear-gradient(to left, token(metal-warm-edge), token(border-outer));
+}
+#item_band_fill, #skill_band_fill {
+	position: absolute;
+	top: 1dp;
+	height: 37dp;
+	background-color: token(surface-deep);
+	border-radius: 3dp;
+	box-shadow: inset 0 1dp 0 token(border-recessed);
+	pointer-events: none;
+}
+#item_band_fill  { left: 142dp; width: 152dp; }
+#skill_band_fill { left: 296dp; width: 201dp; }
+
 /* The original RenderCenterFrame() quad, RenderColorQuadARGB(222, kHudTop, 160, 40, 0x40FFFFFF),
    shown while the hotkey row is on its upper set; one pixel lower so it leaves the strip's top
    border alone. */
@@ -150,9 +207,9 @@
 }
 /* background-color is the reliable base color; a live-resized gradient decorator alone has
    rendered solid white once, so it's layered on top as an enhancement, not relied on alone. */
-.gauge-fill-hp { background-color: token(resource-hp); decorator: radial-gradient(ellipse at 32% 18%, #ec6e64, token(resource-hp) 54%, #42070c); }
+.gauge-fill-hp { background-color: token(resource-hp); decorator: radial-gradient(ellipse at 32% 18%, #ff8f7a, #bb2336 55%, #4b0915); }
 .gauge-fill-hp.poisoned { background-color: #4caf50; decorator: radial-gradient(ellipse at 32% 18%, #a0eab0, #4caf50 54%, #164624); }
-.gauge-fill-mp { background-color: token(resource-mp); decorator: radial-gradient(ellipse at 32% 18%, #74bfff, token(resource-mp) 54%, #08172e); }
+.gauge-fill-mp { background-color: token(resource-mp); decorator: radial-gradient(ellipse at 32% 18%, #8cc9ff, #2d66c0 55%, #0b1c47); }
 .gauge-fill-ag { background-color: token(resource-ag); decorator: linear-gradient(to bottom, #a97bb6, token(resource-ag) 45%, #2e1736); }
 .gauge-fill-sd { background-color: token(resource-sd); decorator: linear-gradient(to bottom, #e8c073, token(resource-sd) 45%, #6c4c1a); }
 
@@ -170,7 +227,6 @@
 	white-space: nowrap;
 	pointer-events: none;
 }
-#bar_ag .gauge-num, #bar_sd .gauge-num { font-size: 8dp; }
 
 /* left = original anchor (bar center) minus half the fixed 160px width, replacing
    translateX(-50%) -- see the comment above for why. */
@@ -212,9 +268,11 @@
 #skill_slot_0, #skill_slot_1, #skill_slot_2, #skill_slot_3, #skill_slot_4,
 #current_skill_slot {
 	border: 0dp token(border-frame);
-	box-shadow: inset 0 0 0 1dp token(border-rail);
+	background-color: token(surface-recessed);
+	decorator: linear-gradient(to bottom, token(surface-raised), token(surface-deep) 44%);
+	box-shadow: inset 0 0 0 1dp token(border-frame), inset 0 -2dp 0 token(border-outer);
 }
-#current_skill_slot { box-shadow: inset 0 0 0 1dp token(metal-warm-edge); }
+#current_skill_slot { box-shadow: inset 0 0 0 1dp token(metal-warm-edge), inset 0 -2dp 0 token(border-outer); }
 
 /* Real hover/click targets -- opt back into pointer-events (inherited `none` from body,
    base.rcss's pointer-events trap). */
