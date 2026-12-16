@@ -157,13 +157,12 @@ chrome. States change brightness, contrast, background or border — never shape
 
 ## Studies and limits
 
-- **HUD orbs and arc gauges.** The modern HUD retints the rectangular HP/MP/AG/SD bars rather than
-  rebuilding them as orbs. `CMainFrameWindow` already exposes the resource fractions, both readout
-  variants, poison state and hint strings, so this is markup and RCSS work. Two techniques are
-  confirmed viable: `<progress direction="clockwise">` for the arcs (needs a `fill-image`;
-  `engine-findings.md`) and layered `radial-gradient` for the orb liquid. Prototype one orb and one
-  arc first, check empty/partial/full, poison, readouts, hover hints, scale and rendering cost,
-  and recheck the workspace HUD bounds if the silhouette grows above the strip.
+- **HUD resources.** HP and mana use the shared vertical fraction fills, clipped to round
+  wells; their current values remain visible and their localized hints contain current/max.
+  Poison still changes the HP fill, and the horizontal SD, AG and EXP gauges remain separate.
+  The HUD reserves space for the orb silhouette; the compact-height variant reserves less.
+  Arc gauges are a separate option: `<progress direction="clockwise">` needs a `fill-image`
+  (see `engine-findings.md`).
 - **The options screen below 380dp tall** scrolls its page, and an open dropdown can be clipped by
   the pane; it takes a large UI scale in a small window. Trigger: inaccessible choices in a
   supported configuration; try bounded popup sizing first, then an outside-pane popup.
