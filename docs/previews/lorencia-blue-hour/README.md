@@ -111,3 +111,19 @@ Regenerate from this folder with Pillow installed:
 python3 make_paving_v1.py lorencia-paving-v1/World1/TileGround02.OZJ \
   --mosaic paving-v1-mosaic.png
 ```
+
+### Medieval setts v2
+
+The independent **lorencia-paving-v2** pack replaces only the same verified
+`World1/TileGround02.OZJ` base texture as v1 (native 128×128; 1,866 cells).
+It swaps the small polygon pattern for four irregular staggered courses of
+larger, softly worn rectangular and trapezoidal setts. Faint earthy mortar and
+subtle mineral variation soften the joints without a fake directional shadow.
+Keep texture packs separate, and compare **Original**, v1 and v2 under the
+same camera and LUT in the disposable fixture, restarting between switches.
+`paving-v2-mosaic.png` is the decoded tile repeated 2×2, not a game asset.
+
+```sh
+python3 make_paving_v2.py lorencia-paving-v2/World1/TileGround02.OZJ \
+  --mosaic paving-v2-mosaic.png
+```
