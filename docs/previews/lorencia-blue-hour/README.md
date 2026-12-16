@@ -85,3 +85,29 @@ Regenerate from this folder with Pillow installed:
 ```sh
 python3 make_ashlar_v2.py lorencia-ashlar-v2/Object1/c_wall04.OZJ
 ```
+
+## Independent Lorencia paving v1
+
+The optional **lorencia-paving-v1** pack contains just one original texture:
+`World1/TileGround02.OZJ`, at its native 128×128 size. The client maps
+Lorencia's `World1/EncTerrain1.map` base terrain slot 3 to that file. It is the
+base under both fountain comparison points (130,125 and 135,128) and 1,866
+terrain cells across the map, so this is not a fountain-only override.
+The terrain's `TileGround01.OZJ` blend, wall and roof materials, geometry,
+water and other maps are untouched.
+
+The stones are irregular slate-grey blocks with soft joints and subdued
+earth tones, generated without source art. The separate `paving-v1-mosaic.png`
+shows the decoded asset repeated 2×2; do not copy it to the game. The generator
+verifies the continuous wrap at each border. For native A/B, use the same
+camera and lighting at both fountain points and a road further away, start
+with **Original** textures, switch only to the **lorencia-paving-v1** pack
+under Options → Interface → Texture Pack and restart. For rollback, select
+**Original** and restart.
+
+Regenerate from this folder with Pillow installed:
+
+```sh
+python3 make_paving_v1.py lorencia-paving-v1/World1/TileGround02.OZJ \
+  --mosaic paving-v1-mosaic.png
+```
