@@ -2,19 +2,11 @@
    metal .modern-header-rail/.modern-joint header variant instead of Login's crimson hero-banner
    (this dialog has no hero plate). #panel mirrors Login's neutral forged-window surface rather
    than sharing via .modern-frame directly, so it doesn't affect .modern-frame's other consumers.
-   Buttons rely entirely on base.rcss's shared .btn.
-
-   #panel is centered via base.rcss's .center-both utility class. Height grew by 31dp over the
-   old sprite geometry to fit the real 38dp metal header rail; top-anchored buttons shift down by
-   the same 31dp, bottom-anchored ones are unaffected since the growth is all at the top.
-
-   A .btn is 32dp tall (30dp content + its 1dp border; RmlUi sizes the content box). The buttons
-   sit 4dp apart: #btn_exit_game/#btn_select_server from the top, #btn_option/#btn_close from the
-   bottom, and .compact (no #btn_select_server, login scene) is 36dp shorter so the gap between
-   #btn_exit_game and #btn_option stays 4dp. */
+   The login variant omits the server action. Its panel is one row shorter, so the
+   remaining actions keep the same spacing and the return action stays separated. */
 #panel {
-	width: 213dp;
-	height: 218dp;
+	width: 246dp;
+	height: 240dp;
 	font-family: "token(font-body)";
 	font-size: 12dp;
 	color: token(text-primary);
@@ -30,10 +22,35 @@
 		inset 0 0 0 3dp rgba(120, 115, 90, 190);
 }
 #panel.compact {
-	height: 182dp;
+	height: 198dp;
 }
 
-#btn_exit_game    { left: 52dp; top: 58dp; }
-#btn_select_server{ left: 52dp; top: 94dp; }
-#btn_option       { left: 52dp; bottom: 56dp; }
-#btn_close        { left: 52dp; bottom: 20dp; }
+#panel .btn {
+	left: 23dp;
+	width: 198dp;
+	height: 34dp;
+	line-height: 34dp;
+	font-size: 11dp;
+	color: token(text-primary);
+}
+#panel .btn:hover,
+#panel .btn:focus {
+	color: token(accent-gold-hover);
+	border-color: token(border-hover);
+}
+
+#btn_exit_game     { top: 56dp; }
+#btn_select_server { top: 98dp; }
+#btn_option        { bottom: 64dp; }
+#panel #btn_close {
+	bottom: 18dp;
+	color: #f0d99c;
+	border-color: #9c8050;
+	decorator: linear-gradient(to bottom, #393020, #211b13 58%, #131009);
+}
+#panel #btn_close:hover,
+#panel #btn_close:focus {
+	color: #fff0c8;
+	border-color: #d6b66f;
+	decorator: linear-gradient(to bottom, #514126, #2d2417 58%, #19130b);
+}
