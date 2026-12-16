@@ -140,6 +140,7 @@ void mu::ui::window::CMainFrameWindow::BindRmlModel(Rml::DataModelConstructor& c
     c.Bind("exp_fraction", &model.expFraction);
     c.Bind("exp_digit", &model.expDigit);
     c.Bind("exp_tooltip", &model.expTooltip);
+    c.Bind("exp_value", &model.expValue);
 
     c.Bind("cshop_open", &model.cShopOpen);
     c.Bind("chainfo_open", &model.chaInfoOpen);
@@ -667,6 +668,11 @@ void mu::ui::window::CMainFrameWindow::SyncRmlModel()
         mu_swprintf(szTip, I18N::Game::EXPI64dI64d, static_cast<unsigned long long>(dwExperience),
                     static_cast<unsigned long long>(dwNexExperience));
         syncWide(&MainFrameRmlModel::expTooltip, "exp_tooltip", szTip);
+        // The Modern plate uses the player-facing XP badge and numbers, not the localized tooltip prefix.
+        wchar_t expValue[64] = {};
+        mu_swprintf(expValue, L"%llu / %llu", static_cast<unsigned long long>(dwExperience),
+                    static_cast<unsigned long long>(dwNexExperience));
+        syncWide(&MainFrameRmlModel::expValue, "exp_value", expValue);
     }
 
     // Button tooltips: static strings, re-checked every frame for consistency but effectively set-once.
