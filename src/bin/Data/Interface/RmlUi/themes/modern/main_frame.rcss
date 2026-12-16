@@ -56,7 +56,7 @@
 	height: 60dp;
 	box-sizing: border-box;
 	border: 2dp token(metal-warm-edge);
-	border-radius: 50%;
+	border-radius: 30dp;
 	background-color: token(surface-recessed);
 	box-shadow: 0 2dp 4dp rgba(0, 0, 0, 170), 0 0 0 1dp token(border-frame);
 	overflow: hidden;
@@ -86,7 +86,7 @@
 @media (max-height: 420dp) {
 	#hud_layout { height: 79dp; }
 	#gauges_left, #gauges_right { height: 62dp; }
-	#bar_hp, #bar_mp { width: 52dp; height: 52dp; }
+	#bar_hp, #bar_mp { width: 52dp; height: 52dp; border-radius: 26dp; }
 	#bar_hp { left: 36dp; }
 	#bar_mp { left: 35dp; }
 	#bar_sd, #bar_ag { top: 53dp; }
@@ -211,7 +211,7 @@
 #item_slot_0, #item_slot_1, #item_slot_2, #item_slot_3,
 #skill_slot_0, #skill_slot_1, #skill_slot_2, #skill_slot_3, #skill_slot_4,
 #current_skill_slot {
-	border: none;
+	border: 0dp token(border-frame);
 	box-shadow: inset 0 0 0 1dp token(border-rail);
 }
 #current_skill_slot { box-shadow: inset 0 0 0 1dp token(metal-warm-edge); }
