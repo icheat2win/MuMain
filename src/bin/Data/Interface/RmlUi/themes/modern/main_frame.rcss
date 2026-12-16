@@ -16,7 +16,7 @@
    contents are laid out from its own corner. */
 /* The root measures the orbs, strip and EXP; popups may overflow above it. */
 #hud_layout { position: absolute; left: 50%; bottom: 0; margin-left: -320dp;
-    width: 640dp; height: 88dp; overflow: visible; pointer-events: none; }
+    width: 640dp; height: 98dp; overflow: visible; pointer-events: none; }
 #hud_layout.workspace-placed { margin-left: 0; bottom: auto; transform-origin: left top; }
 .hud-part {
 	position: absolute;
@@ -33,7 +33,7 @@
 #skill_slots  { margin-left: -73dp; bottom: 10dp; width: 194dp; height: 41dp; }
 /* Near the right orb, the original 52dp row intersected the top of the bezel.
    Keep the same horizontal anchor and cell targets, but clear all of the casting. */
-#skill_list   { margin-left: 143dp;  bottom: 91dp; width: 32dp;  height: 38dp; }
+#skill_list   { margin-left: 143dp;  bottom: 101dp; width: 32dp;  height: 38dp; }
 /* The strip and EXP take the pointer so clicks on the HUD don't reach the world. */
 #hud_strip { pointer-events: auto; }
 
@@ -50,9 +50,9 @@
 #gauge_frame {
 	position: absolute;
 	left: 0;
-	top: -37dp;
+	top: -47dp;
 	width: 640dp;
-	height: 88dp;
+	height: 98dp;
 	decorator: image(modern_hud_casting.tga fill);
 	pointer-events: none;
 }
@@ -61,18 +61,18 @@
    remains visible at zero without faking a fill. */
 .gauge-slot { position: absolute; pointer-events: auto; }
 #bar_hp, #bar_mp {
-	top: 5dp;
-	width: 68dp;
-	height: 68dp;
+	top: 2dp;
+	width: 74dp;
+	height: 74dp;
 	box-sizing: border-box;
 	border: 1dp token(border-outer);
-	border-radius: 34dp;
+	border-radius: 37dp;
 	background-color: #111318;
 	overflow: hidden;
 	clip: always;
 }
-#bar_hp { left: 18dp; background-color: #1b1014; }
-#bar_mp { right: 18dp; background-color: #0e1524; }
+#bar_hp { left: 15dp; background-color: #1b1014; }
+#bar_mp { right: 15dp; background-color: #0e1524; }
 /* Right-side live secondary meters have a single framed pocket. The meters
    sit between the current skill (ends x=441) and mana (starts x=546). */
 #secondary_gauge_well {
@@ -81,8 +81,7 @@
 	top: 28dp;
 	width: 90dp;
 	height: 40dp;
-	background-color: #191714;
-	decorator: image(modern_hud_channel.tga fill);
+	background-color: transparent;
 	pointer-events: none;
 }
 #bar_sd, #bar_ag {
@@ -92,7 +91,7 @@
 	box-sizing: border-box;
 	border: 0dp token(border-inner);
 	border-radius: 2dp;
-	background-color: #181614;
+	background-color: transparent;
 }
 #bar_ag { top: 35dp; }
 #bar_sd { top: 49dp; }
@@ -111,7 +110,7 @@
 	width: 33dp;
 	top: 3dp;
 	bottom: 3dp;
-	background-color: #080808;
+	background-color: rgba(8, 8, 8, 64);
 	overflow: hidden;
 	pointer-events: none;
 }
@@ -140,7 +139,7 @@
 	top: 0;
 	width: 100%;
 	height: 100%;
-	border-radius: 33dp;
+	border-radius: 36dp;
 	decorator: image(modern_hud_glass.tga fill);
 	pointer-events: none;
 }
@@ -153,7 +152,7 @@
 	left: 0;
 	bottom: 0;
 	width: 100%;
-	height: 66dp;
+	height: 72dp;
 	decorator: image(modern_hud_liquid_grain.tga fill);
 	pointer-events: none;
 }
@@ -184,7 +183,7 @@
 @media (max-height: 420dp) {
 	#hud_layout { height: 79dp; }
 	#skill_list { bottom: 82dp; }
-	#gauge_frame { top: -28dp; height: 79dp; }
+	#gauge_frame { top: -28dp; height: 79dp; decorator: image(modern_hud_casting_compact.tga fill); }
 	#gauges_left, #gauges_right { height: 67dp; }
 	#bar_hp, #bar_mp { top: 4dp; width: 60dp; height: 60dp; border-radius: 30dp; }
 	#bar_hp, #gauges_left .resource-summary { left: 22dp; }
@@ -251,8 +250,7 @@
 	bottom: 2dp;
 	border: 0dp token(border-frame);
 	border-radius: 2dp;
-	background-color: #141313;
-	decorator: image(modern_hud_channel.tga fill);
+	background-color: rgba(10, 9, 8, 128);
 }
 #exp_fill {
 	position: absolute;
@@ -285,8 +283,8 @@
 #skill_slot_0, #skill_slot_1, #skill_slot_2, #skill_slot_3, #skill_slot_4,
 #current_skill_slot {
 	border: 0dp token(border-frame);
-	background-color: #101011;
-	decorator: image(modern_hud_well.tga fill);
+	background-color: transparent;
+	decorator: none;
 }
 
 /* Real hover/click targets -- opt back into pointer-events (inherited `none` from body,

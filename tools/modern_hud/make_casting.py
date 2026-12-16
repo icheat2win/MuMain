@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """Bake original vectors and the selected generated iron material to client OZT textures.
 
-The material plate has no live content. Its six mock cells are never used as a strip:
-one blank well is stamped into each independently measured real target.
+The material plate has no live content. Its blank recesses map to the real action
+layout one-to-one; they never contain icons, values, overlays, or effects.
 """
 
-import math
 import pathlib
 import random
 import struct
 import subprocess
 import tempfile
 
-from PIL import Image, ImageChops, ImageDraw, ImageFilter
+from PIL import Image
 
 HERE = pathlib.Path(__file__).resolve().parent
 DESTINATION = HERE.parents[1] / "src/bin/Data/Interface/RmlUi/themes/modern"
@@ -34,30 +33,66 @@ def bake_ozt(rgba, stem):
     (DESTINATION / f"{stem}.OZT").write_bytes(b"\0\0\2\0" + header + pixels)
 
 
-def hammered_ground(rgba):
-    rng = random.Random(57491)
-    grain = Image.new("L", (240, 33))
-    grain.putdata([rng.randrange(256) for _ in range(240 * 33)])
-    coarse = grain.resize(rgba.size, Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(1.05))
-    pixels = []
-    for (r, g, b, a), n in zip(rgba.getdata(), coarse.getdata()):
-        if a:
-            strength = min(1., (r + g + b) / 180.)
-            delta = round(strength * ((n - 128) / 18 + rng.gauss(0, 3.3)))
-            pixels.append((max(0, min(255, r + delta)), max(0, min(255, g + delta)), max(0, min(255, b + delta)), a))
-        else:
-            pixels.append((0, 0, 0, 0))
-    rgba.putdata(pixels)
+def project_casting(material, compact=False):
+    """Project the blank concept casting in measured sections, not one stretch.
 
+    The image has the same 4 potion and 6 skill wells as the live document
+    (including the current skill).  Only their blank metal is baked: all
+    content, live fill, value text, interaction and highlights remain RmlUi.
+    """
+    inside_left, inside_right = (30, 90) if compact else (23, 97)
+    x_guides = [
+        (32, 0), (119, inside_left), (244, 60), (370, inside_right),
+        (396, 104), (418, 112), (501, 143), (508, 144), (591, 175),
+        (597, 176), (679, 207), (687, 208), (770, 240), (804, 245),
+        (832, 247), (938, 278), (942, 279), (1043, 310),
+        (1049, 311), (1149, 342), (1154, 343), (1247, 374),
+        (1255, 375), (1347, 406), (1354, 413), (1444, 444),
+        (1468, 449), (1510, 456), (1732, 537), (1762, 542),
+        (1776, 640-inside_right), (1904, 580), (2033, 640-inside_left), (2117, 640),
+    ]
+    # End caps retain near-circular aperture; the bridge is fitted against
+    # actual controls so the deep upper/lower bevel remains visible around them.
+    end_y = [(157, 0), (189, 5 if compact else 13), (317, 35 if compact else 50),
+             (443, 65 if compact else 87), (496, 79 if compact else 98)]
+    bridge_y = [(157, 0), (258, 22 if compact else 33), (280, 25 if compact else 41),
+                (294, 29 if compact else 47), (309, 32 if compact else 51),
+                (402, 66 if compact else 85), (423, 69 if compact else 88),
+                (445, 72 if compact else 91), (474, 76 if compact else 95),
+                (496, 79 if compact else 98)]
+    stats_y = [(157, 0), (258, 22 if compact else 33), (280, 25 if compact else 41),
+               (307, 30 if compact else 46), (347, 41 if compact else 57),
+               (359, 44 if compact else 60), (398, 55 if compact else 71),
+               (423, 69 if compact else 88), (445, 72 if compact else 91),
+               (474, 76 if compact else 95), (496, 79 if compact else 98)]
+    # Interpolate source coordinates on a mesh; at the orb-to-bridge seam
+    # smoothly switch vertical fitting over the shoulder, not over the circle.
+    def inverse(guides, t):
+        for (src0, out0), (src1, out1) in zip(guides, guides[1:]):
+            if t <= out1:
+                return src0 + (src1-src0) * (t-out0)/(out1-out0)
+        return guides[-1][0]
 
-def rect(canvas, material, source, target, radius=0):
-    x, y, w, h = (round(v * SCALE) for v in target)
-    tile = material.crop(source).resize((w, h), EDGE)
-    if radius:
-        mask = Image.new("L", (w * 2, h * 2))
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, w * 2 - 1, h * 2 - 1), radius=round(radius * SCALE * 2), fill=255)
-        tile.putalpha(ImageChops.multiply(tile.getchannel("A"), mask.resize((w, h), EDGE)))
-    canvas.alpha_composite(tile, (x, y))
+    canvas = Image.new("RGBA", (960, round((79 if compact else 98) * SCALE)))
+    mesh = []
+    step = 6
+    def source_point(x, y):
+        dx, dy = x / SCALE, min(y / SCALE, bridge_y[-1][1])
+        edge = min(dx, 640-dx)
+        mix = min(1., max(0., (edge - 91.) / 20.))
+        mix = mix * mix * (3-2*mix)
+        # Fit the genuine two well cutouts to the existing AG/SD rows.
+        stats_mix = min(1., max(0., min(dx-445., 546.-dx) / 10.))
+        stats_mix = stats_mix * stats_mix * (3.-2.*stats_mix)
+        tray_y = (1-stats_mix)*inverse(bridge_y,dy)+stats_mix*inverse(stats_y,dy)
+        return inverse(x_guides, dx), (1-mix)*inverse(end_y,dy)+mix*tray_y
+
+    for y in range(0, canvas.height, step):
+        for x in range(0, canvas.width, step):
+            right, bottom = min(x+step, canvas.width), min(y+step, canvas.height)
+            quad = [source_point(u,v) for u,v in ((x,y),(x,bottom),(right,bottom),(right,y))]
+            mesh.append(((x,y,right,bottom), tuple(k for xy in quad for k in xy)))
+    return material.transform(canvas.size, Image.Transform.MESH, mesh, Image.Resampling.BICUBIC)
 
 
 def liquid_grain():
@@ -93,36 +128,13 @@ def liquid_grain():
     return rgba
 
 
-def rim(canvas, material, crop, cx, cy):
-    size = 118
-    tile = material.crop(crop).resize((size, size), EDGE)
-    mask = Image.new("L", tile.size)
-    mask.putdata([
-        round(255 * min(1., max(0., (radius - 48.7) / 2.6), max(0., (58.5 - radius) / 1.6)))
-        for y in range(size)
-        for x in range(size)
-        for radius in (math.hypot(x + .5 - size / 2, y + .5 - size / 2),)
-    ])
-    tile.putalpha(ImageChops.multiply(tile.getchannel("A"), mask))
-    canvas.alpha_composite(tile, (round(cx * SCALE - size / 2), round(cy * SCALE - size / 2)))
-
-
 with tempfile.TemporaryDirectory() as work:
     scratch = pathlib.Path(work)
-    iron = bake_svg(scratch, "modern_hud_casting", 960)
-    hammered_ground(iron)
     with Image.open(HERE / "smedejern-material.png") as original:
         material = original.convert("RGBA")
     assert material.size == (2149, 732)
-
-    # Clean empty structural sections; no old/generator cell repeated accidentally.
-    rect(iron, material, (790, 257, 1491, 287), (109, 38, 425, 6), 2)
-    rect(iron, material, (789, 407, 1490, 432), (109, 74, 425, 5), 2)
-    # Keep the copied-in cuts as separate layers: the themed document applies
-    # each well exactly to one live cell, also on the compact layout.
-    rim(iron, material, (88, 158, 396, 467), 60, 40)
-    rim(iron, material, (1754, 159, 2061, 467), 580, 40)
-    bake_ozt(iron, "modern_hud_casting")
+    bake_ozt(project_casting(material), "modern_hud_casting")
+    bake_ozt(project_casting(material, compact=True), "modern_hud_casting_compact")
     bake_ozt(bake_svg(scratch, "modern_hud_glass", 96), "modern_hud_glass")
     bake_ozt(liquid_grain(), "modern_hud_liquid_grain")
     bake_ozt(material.crop((827, 289, 939, 407)).resize((64, 76), EDGE), "modern_hud_well")
