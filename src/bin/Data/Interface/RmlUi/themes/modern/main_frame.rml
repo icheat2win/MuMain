@@ -102,9 +102,11 @@
 		<div id="exp_frame_middle" class="exp-frame"></div>
 		<div id="exp_frame_right" class="exp-frame"></div>
 		<div id="exp_track" class="slot-frame slot-fill">
-			<div id="exp_fill" data-style-width="exp_fraction * 100 + '%'"></div>
+			<div id="exp_channel">
+				<div id="exp_fill" data-style-width="exp_fraction * 100 + '%'"></div>
+			</div>
 		</div>
-		<span id="exp_digit">EXP {{exp_digit}}</span>
+		<span id="exp_digit">{{exp_tooltip}}</span>
 	</div>
 
 	<!-- Item hotkeys: hover highlight, stack count, right-click-to-use, and the icon -- the item's
